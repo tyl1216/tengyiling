@@ -1,0 +1,19 @@
+{
+  "name": "24001010330-tyl-youku",
+  "version": "1.0.0",
+  "private": true,
+  "description": "优酷手机客户端 + 内容后台（路径 A：Node.js + Express + SQLite）",
+  "main": "server/app.js",
+  "scripts": {
+    "start": "node server/app.js",
+    "reset": "node server/reset.js"
+  },
+  "author": "滕依灵 24001010330",
+  "license": "MIT",
+  "dependencies": {
+    "animate.css": "^4.1.1",
+    "echarts": "^5.6.0",
+    "express": "^4.21.2",
+    "swiper": "^11.2.6"
+  }
+}

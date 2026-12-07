@@ -1,0 +1,41 @@
+{
+  "total": 4,
+  "list": [
+    {
+      "id": 1,
+      "title": "嫁金钗 · 独播抢先看",
+      "image": "images/hero.jpg",
+      "link": "detail.html?id=1",
+      "sort": 1,
+      "status": "上架",
+      "remark": "首页首屏主推"
+    },
+    {
+      "id": 2,
+      "title": "悬案 · 更新至12集",
+      "image": "images/c5.jpg",
+      "link": "detail.html?id=13",
+      "sort": 2,
+      "status": "上架",
+      "remark": "悬疑剧场"
+    },
+    {
+      "id": 3,
+      "title": "给阿嬷的情书 · 票房破20亿",
+      "image": "images/c3.jpg",
+      "link": "detail.html?id=3",
+      "sort": 3,
+      "status": "上架",
+      "remark": "电影频道"
+    },
+    {
+      "id": 4,
+      "title": "灵剑山外传 · 国漫新番",
+      "image": "images/g7.jpg",
+      "link": "detail.html?id=23",
+      "sort": 4,
+      "status": "下架",
+      "remark": "待上线"
+    }
+  ]
+}

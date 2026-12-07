@@ -1,228 +1,266 @@
-<!--
-  作者：滕依灵
-  建立时间：2026-11-02
-  使用模型：DeepSeek-V4.1-Flash
-  功能名称及简介：汽车上市选项卡页 —— 最新上市/即将上市两个选项卡切换，默认显示最新上市
--->
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>汽车上市选项卡</title>
-  <style>
-    /* ===== 基础重置与页面底色 ===== */
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 40px 20px;
-      background: #f5f7fa;
-      color: #1f2937;
-      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
-    }
-
-    .tyl_page {
-      max-width: 880px;
-      margin: 0 auto;
-    }
-
-    /* ===== 顶部标题与返回首页链接 ===== */
-    .tyl_page__header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 20px;
-    }
-
-    .tyl_page__title {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 700;
-    }
-
-    .tyl_page__back {
-      color: #2563eb;
-      font-size: 14px;
-      text-decoration: none;
-    }
-
-    .tyl_page__back:hover {
-      text-decoration: underline;
-    }
-
-    /* ===== 选项卡容器 ===== */
-    .tyl_tabs {
-      --tyl-accent: #2563eb;
-      --tyl-border: #e5e7eb;
-      --tyl-muted: #6b7280;
-      background: #ffffff;
-      border: 1px solid var(--tyl-border);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-    }
-
-    /* ===== 选项卡按钮栏 ===== */
-    .tyl_tabs__nav {
-      display: flex;
-      border-bottom: 1px solid var(--tyl-border);
-      background: #f9fafb;
-    }
-
-    .tyl_tabs__tab {
-      flex: 1;
-      padding: 14px 8px;
-      border: 0;
-      border-bottom: 2px solid transparent;
-      background: transparent;
-      color: var(--tyl-muted);
-      font-size: 15px;
-      cursor: pointer;
-      transition: color 0.2s, border-color 0.2s, background 0.2s;
-    }
-
-    .tyl_tabs__tab:hover {
-      color: var(--tyl-accent);
-      background: #f3f4f6;
-    }
-
-    .tyl_tabs__tab:focus-visible {
-      outline: 2px solid var(--tyl-accent);
-      outline-offset: -2px;
-    }
-
-    /* 选中态：由 js 统一添加 is-active 类 */
-    .tyl_tabs__tab.is-active {
-      color: var(--tyl-accent);
-      border-bottom-color: var(--tyl-accent);
-      background: #ffffff;
-      font-weight: 600;
-    }
-
-    /* ===== 内容面板 ===== */
-    .tyl_tabs__panels {
-      padding: 24px;
-      min-height: 220px;
-    }
-
-    /* 表格样式，还原截图布局 */
-    .car-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    .car-table th,
-    .car-table td {
-      padding: 12px 8px;
-      text-align: left;
-      border-bottom: 1px dashed var(--tyl-border);
-    }
-    .car-table th {
-      font-weight: 600;
-    }
-    .car-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    /* [hidden] 由 js 控制面板显隐，这里保证优先级 */
-    .tyl_tabs__panel[hidden] {
-      display: none;
-    }
-
-    /* ===== 移动端适配 ===== */
-    @media (max-width: 560px) {
-      body {
-        padding: 20px 12px;
-      }
-
-      .tyl_tabs__tab {
-        padding: 12px 4px;
-        font-size: 13px;
-      }
-
-      .tyl_tabs__panels {
-        padding: 16px;
-      }
-      .car-table th,
-      .car-table td {
-        padding: 8px 4px;
-        font-size:14px;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>优酷手机客户端 · 首页 | 24001010330 滕依灵</title>
+    <link rel="stylesheet" href="vendor/swiper-bundle.min.css?v=20261207">
+    <link rel="stylesheet" href="css/tyl.css?v=20261207">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23f85959'/%3E%3Ctext x='50' y='68' font-size='58' font-family='sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E%E4%BC%98%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-  <div class="tyl_page">
-    <header class="tyl_page__header">
-      <h1 class="tyl_page__title">新车上市</h1>
-      <a class="tyl_page__back" href="index.html">← 返回首页</a>
-    </header>
+    <div class="tyl_app">
 
-    <!-- 选项卡容器：data-tyl-tabs 标记可复用组件，data-tyl-default 指定默认选中项 -->
-    <div class="tyl_tabs" data-tyl-tabs data-tyl-default="new">
-      <div class="tyl_tabs__nav" role="tablist" aria-label="新车分类">
-        <button class="tyl_tabs__tab" type="button" role="tab" data-tyl-tab="new"
-                aria-selected="true" aria-controls="tyl_panel_new">最新上市</button>
-        <button class="tyl_tabs__tab" type="button" role="tab" data-tyl-tab="soon"
-                aria-selected="false" aria-controls="tyl_panel_soon">即将上市</button>
-      </div>
+        <!-- 顶部：菜单 + 搜索框 + 看片赢好礼 -->
+        <header class="tyl_topbar">
+            <button class="tyl_menu_btn" aria-label="菜单">
+                <span class="tyl_menu_line"></span>
+                <span class="tyl_menu_line"></span>
+                <span class="tyl_menu_line"></span>
+            </button>
+            <div class="tyl_search_box">
+                <svg class="tyl_search_icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#bdbdbd" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+                <input class="tyl_search_input" type="text" placeholder="十五年等待候鸟" readonly>
+                <span class="tyl_search_tag">爱情剧</span>
+                <span class="tyl_search_split"></span>
+                <span class="tyl_search_filter">筛选</span>
+            </div>
+            <a href="#" class="tyl_gift" data-demo>
+                <span>看片</span>
+                <span>赢好礼</span>
+            </a>
+        </header>
 
-      <div class="tyl_tabs__panels">
-        <section class="tyl_tabs__panel" id="tyl_panel_new" role="tabpanel" data-tyl-panel="new">
-          <table class="car-table">
-            <thead>
-              <tr>
-                <th>上市时间</th>
-                <th>品牌/车型</th>
-                <th>售价(万元)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>12月13日</td>
-                <td>沃尔沃S60L</td>
-                <td>26.99-38.49</td>
-              </tr>
-              <tr>
-                <td>12月12日</td>
-                <td>Jeep牧马人龙腾典藏</td>
-                <td>47.99-59.99</td>
-              </tr>
-              <tr>
-                <td>12月10日</td>
-                <td>一汽大众高尔夫7</td>
-                <td>11.89-18.29</td>
-              </tr>
-              <tr>
-                <td>12月6日</td>
-                <td>2014款古思特</td>
-                <td>419.0-666.0</td>
-              </tr>
-              <tr>
-                <td>12月5日</td>
-                <td>起亚新款K5</td>
-                <td>15.98-25.18</td>
-              </tr>
-              <tr>
-                <td>12月5日</td>
-                <td>2014款奥德赛</td>
-                <td>22.98-28.68</td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
+        <!-- 上导航：分类横滑（原 PC 侧边栏） -->
+        <nav class="tyl_topnav">
+            <ul class="tyl_topnav_list">
+                <li><a href="index.html" class="tyl_topnav_link tyl_topnav_active">首页</a></li>
+                <li><a href="detail.html?id=1" class="tyl_topnav_link">嫁金钗</a></li>
+                <li><a href="list.html?type=电视剧" class="tyl_topnav_link">电视剧</a></li>
+                <li><a href="list.html?type=动漫" class="tyl_topnav_link">动漫</a></li>
+                <li><a href="list.html?type=电影" class="tyl_topnav_link">电影</a></li>
+                <li><a href="list.html?type=综艺" class="tyl_topnav_link">综艺</a></li>
+                <li><a href="profile.html" class="tyl_topnav_link">会员中心</a></li>
+                <li><a href="list.html?type=短剧" class="tyl_topnav_link">短剧</a></li>
+                <li><a href="list.html?type=少儿" class="tyl_topnav_link">少儿</a></li>
+                <li><a href="list.html?type=纪录片" class="tyl_topnav_link">纪录片</a></li>
+                <li><a href="#" class="tyl_topnav_link" data-demo>AI专区</a></li>
+                <li><a href="#" class="tyl_topnav_link" data-demo>体育</a></li>
+                <li><a href="#" class="tyl_topnav_link" data-demo>人文</a></li>
+                <li><a href="#" class="tyl_topnav_link" data-demo>直播</a></li>
+                <li><a href="#" class="tyl_topnav_link" data-demo>游戏</a></li>
+                <li><a href="about.html" class="tyl_topnav_link">帮助</a></li>
+            </ul>
+            <a href="list.html" class="tyl_topnav_more" aria-label="更多">⋮</a>
+        </nav>
 
-        <section class="tyl_tabs__panel" id="tyl_panel_soon" role="tabpanel" data-tyl-panel="soon" hidden>
-          <p>即将上市车型信息待更新</p>
-        </section>
-      </div>
+        <main class="tyl_main">
+
+            <!-- 主宣传区 -->
+            <section class="tyl_hero">
+                <img class="tyl_hero_bg" src="images/hero.jpg" alt="嫁金钗主视觉">
+                <span class="tyl_hero_mask"></span>
+                <div class="tyl_hero_info">
+                    <h2 class="tyl_hero_title">嫁金钗</h2>
+                    <div class="tyl_hero_tags">
+                        <span class="tyl_tag">独播</span>
+                        <span class="tyl_tag_plain">古装</span>
+                        <span class="tyl_tag_plain">爱情</span>
+                        <span class="tyl_tag_plain">更新至8集</span>
+                    </div>
+                    <p class="tyl_hero_desc">夜香女因酷似千金替嫁冲喜，凭野心智谋周旋险局，揭开身世之谜。</p>
+                    <div class="tyl_hero_stat">热度破9000</div>
+                </div>
+                <a href="detail.html?id=1" class="tyl_hero_play" aria-label="播放">
+                    <svg viewBox="0 0 24 24" width="16" height="16"><path d="M8 5l12 7-12 7z" fill="#fff"/></svg>
+                </a>
+            </section>
+
+            <!-- 会员提示 -->
+            <section class="tyl_vip">
+                <div class="tyl_vip_avatar"><img src="images/cover.jpg" alt="会员头像"></div>
+                <div class="tyl_vip_info">
+                    <div class="tyl_vip_title">您的会员<span class="tyl_vip_num">1</span>天后到期</div>
+                    <div class="tyl_vip_desc">即将失去热剧抢先看、帧享影音等特权</div>
+                </div>
+                <a href="profile.html" class="tyl_vip_btn">立即续费</a>
+            </section>
+
+            <!-- 轮播图（数据来自轮播接口） -->
+            <section class="tyl_section tyl_carousel_section">
+                <div class="tyl_carousel swiper">
+                    <div class="swiper-wrapper tyl_carousel_track"></div>
+                    <div class="swiper-pagination tyl_carousel_dots"></div>
+                </div>
+            </section>
+
+            <!-- 热播推荐 -->
+            <section class="tyl_section">
+                <div class="tyl_section_head">
+                    <h3>热播推荐</h3>
+                    <a href="list.html?sort=heat" class="tyl_section_more">更多 &gt;</a>
+                </div>
+                <div class="tyl_cards tyl_home_cards"></div>
+            </section>
+
+            <!-- 猜你在追 -->
+            <section class="tyl_section">
+                <div class="tyl_section_head">
+                    <h3>猜你在追</h3>
+                    <a href="list.html" class="tyl_section_more">换一换 &gt;</a>
+                </div>
+                <div class="tyl_cards tyl_home_guess"></div>
+            </section>
+        </main>
     </div>
-  </div>
 
-  <!-- 选项卡逻辑放在 js/tyl-tabs.js，外部引用，可跨页面复用 -->
-  <script src="js/tyl-tabs.js"></script>
+    <!-- 底部导航 -->
+    <nav class="tyl_bottom_nav">
+        <a href="index.html" class="tyl_nav_item" data-nav="home">
+            <svg class="tyl_nav_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 8h-3v9h-4v-6h-4v6H6v-9H3l9-8z"/></svg>
+            <span class="tyl_nav_txt">首页</span>
+        </a>
+        <a href="list.html?type=短剧" class="tyl_nav_item" data-nav="short">
+            <svg class="tyl_nav_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10a1.5 1.5 0 011.5 1.5v9A1.5 1.5 0 0114 18H4a1.5 1.5 0 01-1.5-1.5v-9A1.5 1.5 0 014 6zm12.5 4.2l3.8-2.7a.6.6 0 01.9.5v8a.6.6 0 01-.9.5l-3.8-2.7v-3.6zM9.2 9.3l3.4 2.7-3.4 2.7V9.3z"/></svg>
+            <span class="tyl_nav_txt">短剧</span>
+        </a>
+        <a href="profile.html" class="tyl_nav_item" data-nav="vip">
+            <svg class="tyl_nav_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 6-8 14L4 8l8-6zm0 3.4L7.4 9.6 12 16.4l4.6-6.8L12 5.6z"/></svg>
+            <span class="tyl_nav_txt">会员</span>
+        </a>
+        <a href="list.html?sort=heat" class="tyl_nav_item" data-nav="shop">
+            <svg class="tyl_nav_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 011 1v14a1 1 0 01-1 1H4a1 1 0 01-1-1V5a1 1 0 011-1zm2 2v2h2V6H6zm8 0v2h2V6h-2zM6 16v2h2v-2H6zm8 0v2h2v-2h-2zM10 9l5 3-5 3V9z"/></svg>
+            <span class="tyl_nav_txt">淘好片</span>
+        </a>
+        <a href="profile.html" class="tyl_nav_item" data-nav="mine">
+            <svg class="tyl_nav_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11a4 4 0 100-8 4 4 0 000 8zm-7 10a7 7 0 0114 0H5z"/></svg>
+            <span class="tyl_nav_txt">我的</span>
+        </a>
+    </nav>
+
+    <!-- ===== 搜索页浮层 ===== -->
+    <div class="tyl_page tyl_search_page">
+        <header class="tyl_sp_top">
+            <button class="tyl_ai_entry" aria-label="问AI">
+                <span class="tyl_ai_eye"></span>
+                <span class="tyl_ai_eye"></span>
+            </button>
+            <div class="tyl_sp_search">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#9a9a9a" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+                <input class="tyl_sp_input" type="text" placeholder="逆天奇案2">
+            </div>
+            <button class="tyl_sp_mic" aria-label="语音搜索">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="#cfcfcf"><path d="M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3zm-5 9a5 5 0 0010 0h-2a3 3 0 01-6 0H7zm4 7v2h2v-2h-2z"/></svg>
+            </button>
+            <button class="tyl_sp_btn">搜索</button>
+        </header>
+        <div class="tyl_sp_scroll">
+            <section class="tyl_sp_block">
+                <div class="tyl_sp_head">
+                    <h3>历史搜索</h3>
+                    <button class="tyl_sp_clear" aria-label="清空历史">🗑</button>
+                </div>
+                <div class="tyl_sp_tags tyl_sp_history"></div>
+            </section>
+            <section class="tyl_sp_block">
+                <div class="tyl_sp_head">
+                    <h3>搜索发现</h3>
+                    <button class="tyl_sp_refresh" aria-label="换一批">↻</button>
+                </div>
+                <div class="tyl_sp_tags tyl_sp_discover"></div>
+            </section>
+            <section class="tyl_sp_block">
+                <div class="tyl_sp_head">
+                    <h3>榜单</h3>
+                    <span class="tyl_sp_sub">筛选找片</span>
+                </div>
+                <div class="tyl_sp_tabs">
+                    <a href="list.html" class="tyl_sp_tab tyl_sp_tab_on">全部</a>
+                    <a href="list.html?type=电视剧" class="tyl_sp_tab">电视剧</a>
+                    <a href="list.html?type=电影" class="tyl_sp_tab">电影</a>
+                    <a href="list.html?type=综艺" class="tyl_sp_tab">综艺</a>
+                    <a href="list.html?type=动漫" class="tyl_sp_tab">动漫</a>
+                    <a href="list.html?type=少儿" class="tyl_sp_tab">少儿</a>
+                    <a href="list.html?type=纪录片" class="tyl_sp_tab">纪录</a>
+                </div>
+                <div class="tyl_cards tyl_sp_grid"></div>
+            </section>
+        </div>
+    </div>
+
+    <!-- ===== 问AI 对话页 ===== -->
+    <div class="tyl_page tyl_ai_page">
+        <header class="tyl_ai_top">
+            <button class="tyl_page_back" aria-label="返回">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
+            <div class="tyl_ai_titlerow">
+                <span class="tyl_ai_logo"><span class="tyl_ai_eye"></span><span class="tyl_ai_eye"></span></span>
+                <span class="tyl_ai_name">问AI</span>
+                <span class="tyl_ai_badge">测试版</span>
+            </div>
+        </header>
+        <div class="tyl_ai_scroll">
+            <section class="tyl_ai_continue">
+                <div class="tyl_ai_continue_head">继续观看《悬案》<span>上次看到 00:01</span></div>
+                <div class="tyl_ai_continue_card">
+                    <div class="tyl_ai_continue_cover"><img src="images/c5.jpg" alt="悬案"></div>
+                    <div class="tyl_ai_continue_info">
+                        <h4>悬案</h4>
+                        <p>电视剧 · 2026 · 中国</p>
+                        <a href="detail.html?id=13" class="tyl_ai_continue_btn">从第1集 00:01 继续观看</a>
+                    </div>
+                    <button class="tyl_ai_continue_close" aria-label="关闭">×</button>
+                </div>
+            </section>
+            <section class="tyl_ai_reco">
+                <h3>今日给您的专属推荐</h3>
+                <div class="tyl_cards">
+                    <div class="tyl_card" data-id="1">
+                        <div class="tyl_card_cover"><img src="images/g1.jpg" alt="嫁金钗"><div class="tyl_badge_row"><span class="tyl_badge tyl_badge_rhs">独播</span></div></div>
+                        <div class="tyl_card_title">嫁金钗</div>
+                        <div class="tyl_card_meta">真假千金智斗深宅</div>
+                    </div>
+                    <div class="tyl_card" data-id="14">
+                        <div class="tyl_card_cover"><img src="images/g3.jpg" alt="十万狂花入梦来"><div class="tyl_badge_row"><span class="tyl_badge">点映结局</span></div></div>
+                        <div class="tyl_card_title">十万狂花入梦来</div>
+                        <div class="tyl_card_meta">情到极处各有痴狂</div>
+                    </div>
+                    <div class="tyl_card" data-id="15">
+                        <div class="tyl_card_cover"><img src="images/g6.jpg" alt="不为人知的故事"><div class="tyl_badge_row"><span class="tyl_badge tyl_badge_rhs">独播</span></div></div>
+                        <div class="tyl_card_title">不为人知的故事</div>
+                        <div class="tyl_card_meta">催泪神作双向救赎</div>
+                    </div>
+                </div>
+            </section>
+            <section class="tyl_ai_msgs">
+                <div class="tyl_msg tyl_msg_ai">
+                    <span class="tyl_msg_avatar"><span class="tyl_ai_eye"></span><span class="tyl_ai_eye"></span></span>
+                    <div class="tyl_msg_bubble">你好，我是优酷问AI～可以帮你找片、解读剧情、推荐剧集。想问什么尽管说！</div>
+                </div>
+            </section>
+            <div class="tyl_ai_chips">
+                <button class="tyl_ai_chip">悬案中骨柄刀线索是怎么发现的？</button>
+                <button class="tyl_ai_chip">推荐几部悬疑破案剧</button>
+                <button class="tyl_ai_chip">嫁金钗更新到第几集了？</button>
+            </div>
+        </div>
+        <div class="tyl_ai_inputbar">
+            <button class="tyl_ai_plus" aria-label="更多">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <input class="tyl_ai_input" type="text" placeholder="问点什么，比如：悬案中骨柄刀线索是怎么发现的？">
+            <button class="tyl_ai_send" aria-label="发送">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="vendor/swiper-bundle.min.js?v=20261207"></script>
+    <script src="js/api.js?v=20261207"></script>
+    <script src="js/common.js?v=20261207"></script>
+    <script src="js/index.js?v=20261207"></script>
+    <script src="js/llm-config.js?v=20261207"></script>
+    <script src="js/ai-chat.js?v=20261207"></script>
 </body>
 </html>

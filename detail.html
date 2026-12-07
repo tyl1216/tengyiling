@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>剧集详情 · 优酷 | 24001010330 滕依灵</title>
+    <link rel="stylesheet" href="css/tyl.css?v=20261207">
+</head>
+<body>
+    <div class="tyl_app tyl_app_nobar">
+        <header class="tyl_pagebar">
+            <a href="javascript:history.back()" class="tyl_back" aria-label="返回">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+            </a>
+            <h1 class="tyl_pagebar_title">剧集详情</h1>
+            <a href="#" class="tyl_pagebar_extra" data-demo>分享</a>
+        </header>
+
+        <main class="tyl_main">
+            <!-- 顶部主视觉 -->
+            <section class="tyl_detail_hero">
+                <img class="tyl_hero_bg tyl_detail_bg" src="images/hero.jpg" alt="详情主视觉">
+                <span class="tyl_detail_mask"></span>
+            </section>
+
+            <!-- 海报 + 基础信息 -->
+            <section class="tyl_detail_head">
+                <div class="tyl_detail_poster"><img class="tyl_detail_cover" src="images/hero.jpg" alt="海报"></div>
+                <div class="tyl_detail_meta">
+                    <h2 class="tyl_detail_name">加载中…</h2>
+                    <div class="tyl_detail_sub">--</div>
+                    <div class="tyl_detail_score">--</div>
+                </div>
+            </section>
+
+            <div class="tyl_detail_actions">
+                <button class="tyl_btn tyl_detail_play">
+                    <svg viewBox="0 0 24 24" width="16" height="16"><path d="M8 5l12 7-12 7z" fill="#fff"/></svg>
+                    立即播放
+                </button>
+                <button class="tyl_btn tyl_btn_ghost tyl_detail_follow">+ 追剧</button>
+            </div>
+
+            <!-- 简介 -->
+            <section class="tyl_section">
+                <div class="tyl_section_head"><h3>剧情简介</h3></div>
+                <p class="tyl_detail_desc" style="font-size:13px;color:#b3b3b3;line-height:1.75;">--</p>
+            </section>
+
+            <!-- 演员 -->
+            <section class="tyl_section">
+                <div class="tyl_section_head"><h3>演职人员</h3></div>
+                <div class="tyl_actors tyl_detail_actors"></div>
+            </section>
+
+            <!-- 选集 -->
+            <section class="tyl_section">
+                <div class="tyl_section_head"><h3>选集</h3><span class="tyl_section_more tyl_detail_epcount"></span></div>
+                <div class="tyl_episodes tyl_detail_eps"></div>
+            </section>
+
+            <!-- 猜你喜欢 -->
+            <section class="tyl_section">
+                <div class="tyl_section_head"><h3>猜你喜欢</h3><a href="list.html" class="tyl_section_more">更多 &gt;</a></div>
+                <div class="tyl_cards tyl_detail_reco"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/api.js?v=20261207"></script>
+    <script src="js/common.js?v=20261207"></script>
+    <script src="js/detail.js?v=20261207"></script>
+</body>
+</html>

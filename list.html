@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>剧集列表 · 优酷 | 24001010330 滕依灵</title>
+    <link rel="stylesheet" href="css/tyl.css?v=20261207">
+</head>
+<body>
+    <div class="tyl_app">
+        <header class="tyl_pagebar">
+            <a href="index.html" class="tyl_back" aria-label="返回">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+            </a>
+            <h1 class="tyl_pagebar_title">剧集列表</h1>
+            <a href="search-result.html" class="tyl_pagebar_extra">搜索</a>
+        </header>
+
+        <main class="tyl_main">
+            <!-- 类型筛选 -->
+            <div class="tyl_chips tyl_list_filter">
+                <button class="tyl_chip tyl_chip_on" data-type="全部">全部</button>
+                <button class="tyl_chip" data-type="电视剧">电视剧</button>
+                <button class="tyl_chip" data-type="电影">电影</button>
+                <button class="tyl_chip" data-type="综艺">综艺</button>
+                <button class="tyl_chip" data-type="动漫">动漫</button>
+                <button class="tyl_chip" data-type="少儿">少儿</button>
+                <button class="tyl_chip" data-type="纪录片">纪录片</button>
+                <button class="tyl_chip" data-type="短剧">短剧</button>
+            </div>
+
+            <!-- 排序 -->
+            <div class="tyl_list_sort">
+                <span class="tyl_sort_item tyl_sort_on" data-sort="综合">综合</span>
+                <span class="tyl_sort_item" data-sort="最热">最热</span>
+                <span class="tyl_sort_item" data-sort="最新">最新</span>
+                <span class="tyl_sort_item" data-sort="高分">高分</span>
+            </div>
+
+            <div class="tyl_sr_count">共 <b class="tyl_list_total">0</b> 部作品</div>
+            <div class="tyl_cards tyl_list_grid"></div>
+            <div class="tyl_empty tyl_hidden">
+                <svg class="tyl_empty_icon" viewBox="0 0 24 24" fill="#666"><path d="M4 4h16a1 1 0 011 1v14a1 1 0 01-1 1H4a1 1 0 01-1-1V5a1 1 0 011-1zm2 2v2h2V6H6zm8 0v2h2V6h-2zM6 16v2h2v-2H6zm8 0v2h2v-2h-2z"/></svg>
+                <span>没有找到相关内容</span>
+            </div>
+        </main>
+    </div>
+
+    <nav class="tyl_bottom_nav">
+        <a href="index.html" class="tyl_nav_item" data-nav="home">
+            <svg class="tyl_nav_icon" viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6h-4v6H6v-9H3l9-8z"/></svg>
+            <span class="tyl_nav_txt">首页</span>
+        </a>
+        <a href="list.html?type=短剧" class="tyl_nav_item" data-nav="short">
+            <svg class="tyl_nav_icon" viewBox="0 0 24 24"><path d="M4 6h10a1.5 1.5 0 011.5 1.5v9A1.5 1.5 0 0114 18H4a1.5 1.5 0 01-1.5-1.5v-9A1.5 1.5 0 014 6zm12.5 4.2l3.8-2.7a.6.6 0 01.9.5v8a.6.6 0 01-.9.5l-3.8-2.7v-3.6zM9.2 9.3l3.4 2.7-3.4 2.7V9.3z"/></svg>
+            <span class="tyl_nav_txt">短剧</span>
+        </a>
+        <a href="profile.html" class="tyl_nav_item" data-nav="vip">
+            <svg class="tyl_nav_icon" viewBox="0 0 24 24"><path d="M12 2l8 6-8 14L4 8l8-6zm0 3.4L7.4 9.6 12 16.4l4.6-6.8L12 5.6z"/></svg>
+            <span class="tyl_nav_txt">会员</span>
+        </a>
+        <a href="list.html?sort=heat" class="tyl_nav_item" data-nav="shop">
+            <svg class="tyl_nav_icon" viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 011 1v14a1 1 0 01-1 1H4a1 1 0 01-1-1V5a1 1 0 011-1zm2 2v2h2V6H6zm8 0v2h2V6h-2zM6 16v2h2v-2H6zm8 0v2h2v-2h-2zM10 9l5 3-5 3V9z"/></svg>
+            <span class="tyl_nav_txt">淘好片</span>
+        </a>
+        <a href="profile.html" class="tyl_nav_item" data-nav="mine">
+            <svg class="tyl_nav_icon" viewBox="0 0 24 24"><path d="M12 11a4 4 0 100-8 4 4 0 000 8zm-7 10a7 7 0 0114 0H5z"/></svg>
+            <span class="tyl_nav_txt">我的</span>
+        </a>
+    </nav>
+
+    <script src="js/api.js?v=20261207"></script>
+    <script src="js/common.js?v=20261207"></script>
+    <script src="js/list.js?v=20261207"></script>
+</body>
+</html>

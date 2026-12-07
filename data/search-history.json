@@ -1,0 +1,24 @@
+{
+  "userId": 1001,
+  "updatedAt": "2026-12-04 09:20",
+  "list": [
+    { "keyword": "悬疑案", "time": "2026-12-04 09:18" },
+    { "keyword": "百花杀", "time": "2026-12-03 22:40" },
+    { "keyword": "入青云", "time": "2026-12-03 21:05" },
+    { "keyword": "你好1983周也", "time": "2026-12-02 20:11" },
+    { "keyword": "重回1993", "time": "2026-12-01 19:33" },
+    { "keyword": "嫁金钗", "time": "2026-11-30 22:50" },
+    { "keyword": "悬案 骨柄刀", "time": "2026-11-29 21:16" },
+    { "keyword": "金关", "time": "2026-11-28 20:02" }
+  ],
+  "discover": [
+    { "keyword": "当我飞奔向你", "label": "荐", "hot": true },
+    { "keyword": "赖伟明", "label": "", "hot": false },
+    { "keyword": "剥茧", "label": "白夜剧场", "hot": false },
+    { "keyword": "十五年等待候鸟", "label": "", "hot": false },
+    { "keyword": "奔跑吧兄弟", "label": "热", "hot": true },
+    { "keyword": "周翊然", "label": "", "hot": false },
+    { "keyword": "何与", "label": "", "hot": false },
+    { "keyword": "唐宫奇案之青雾风鸣", "label": "", "hot": false }
+  ]
+}

@@ -1,0 +1,2289 @@
+/* ======================================================
+   优酷手机客户端 + 后台 全局公共样式
+   学号：24001010330  姓名：滕依灵
+   规范：全部 flex 布局；不用 float；不使用 id 选择器；
+        类名统一 tyl_ / adm_ 前缀；移动端优先
+   依赖：ECharts、Swiper、animate.css（均放 vendor/ 本地）
+   ====================================================== */
+
+@import url("../vendor/animate.min.css");
+
+/* ---------- 1. 全局重置 ---------- */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+    font-family:"Microsoft Yahei","PingFang SC","Helvetica Neue",sans-serif;
+    background-color:#0a0a0a;
+    color:#fff;
+    line-height:1.4;
+    display:flex;
+    justify-content:center;
+}
+ul,ol{
+    list-style:none;
+}
+a{
+    text-decoration:none;
+    color:inherit;
+}
+img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+h1,h2,h3,h4{
+    font-weight:600;
+}
+button,input,select,textarea{
+    font-family:inherit;
+}
+.tyl_hidden{
+    display:none !important;
+}
+
+/* ---------- 2. 手机端应用外框 ---------- */
+.tyl_app{
+    width:100%;
+    max-width:480px;
+    min-height:100vh;
+    background-color:#141414;
+    display:flex;
+    flex-direction:column;
+    padding-bottom:calc(72px + env(safe-area-inset-bottom));
+}
+.tyl_app_nobar{
+    padding-bottom:0;
+}
+.tyl_main{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    padding:12px;
+    padding-bottom:20px;
+}
+
+/* ---------- 3. 首页顶部栏 ---------- */
+.tyl_topbar{
+    position:sticky;
+    top:0;
+    z-index:30;
+    background-color:#141414;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:8px 12px;
+}
+.tyl_menu_btn{
+    flex-shrink:0;
+    width:24px;
+    height:34px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:5px;
+    background:transparent;
+    border:none;
+    cursor:pointer;
+}
+.tyl_menu_line{
+    display:block;
+    width:20px;
+    height:2px;
+    border-radius:1px;
+    background-color:#fff;
+}
+.tyl_search_box{
+    flex:1;
+    min-width:0;
+    height:34px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    background-color:#2b2b2b;
+    border-radius:17px;
+    padding:0 10px;
+    cursor:pointer;
+}
+.tyl_search_icon{
+    flex-shrink:0;
+}
+.tyl_search_input{
+    flex:1;
+    min-width:0;
+    background:transparent;
+    border:none;
+    outline:none;
+    color:#e6e6e6;
+    font-size:13px;
+}
+.tyl_search_input::placeholder{
+    color:#bdbdbd;
+}
+.tyl_search_tag{
+    flex-shrink:0;
+    font-size:10px;
+    color:#b9b9b9;
+    background-color:#3a3a3a;
+    border-radius:3px;
+    padding:1px 4px;
+    white-space:nowrap;
+}
+.tyl_search_split{
+    flex-shrink:0;
+    width:1px;
+    height:14px;
+    background-color:#4a4a4a;
+}
+.tyl_search_filter{
+    flex-shrink:0;
+    font-size:13px;
+    color:#e6e6e6;
+    white-space:nowrap;
+}
+.tyl_gift{
+    flex-shrink:0;
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:linear-gradient(140deg,#9ff0c9,#5cb8f5 55%,#7fd0ff);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    font-size:9px;
+    font-weight:700;
+    line-height:1.1;
+    color:#fff;
+    text-shadow:0 1px 2px rgba(0,60,90,.45);
+}
+
+/* ---------- 4. 上导航栏（分类横滑） ---------- */
+.tyl_topnav{
+    position:sticky;
+    top:50px;
+    z-index:29;
+    background-color:#141414;
+    display:flex;
+    align-items:center;
+    padding:4px 0 10px;
+    box-shadow:0 8px 12px -8px rgba(0,0,0,.9);
+}
+.tyl_topnav_list{
+    flex:1;
+    min-width:0;
+    display:flex;
+    align-items:center;
+    gap:24px;
+    overflow-x:auto;
+    padding:0 12px;
+    scrollbar-width:none;
+}
+.tyl_topnav_list::-webkit-scrollbar{
+    display:none;
+}
+.tyl_topnav_link{
+    display:block;
+    font-size:16px;
+    color:#9a9a9a;
+    white-space:nowrap;
+    transition:color .2s;
+}
+.tyl_topnav_active{
+    font-size:20px;
+    font-weight:700;
+    color:#fff;
+}
+.tyl_topnav_more{
+    flex-shrink:0;
+    width:30px;
+    text-align:center;
+    font-size:18px;
+    color:#fff;
+    background:linear-gradient(to right,rgba(20,20,20,0),#141414 45%);
+}
+
+/* ---------- 5. 主宣传区 ---------- */
+.tyl_hero{
+    position:relative;
+    height:250px;
+    overflow:hidden;
+    background:linear-gradient(135deg,#3a1f1f,#141414);
+    margin:-12px -12px 0;
+}
+.tyl_hero_bg{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+.tyl_hero_mask{
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    background:linear-gradient(to top,rgba(10,10,10,.96) 0%,
+    rgba(10,10,10,.45) 42%,rgba(10,10,10,0) 78%);
+}
+.tyl_hero_info{
+    position:absolute;
+    left:12px;
+    right:12px;
+    bottom:12px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+.tyl_hero_title{
+    font-size:27px;
+    letter-spacing:2px;
+    text-shadow:0 2px 8px rgba(0,0,0,.7);
+}
+.tyl_hero_tags{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px;
+}
+.tyl_tag{
+    font-size:10px;
+    color:#f8d24a;
+    border:1px solid rgba(248,210,74,.8);
+    border-radius:3px;
+    padding:0 4px;
+}
+.tyl_tag_plain{
+    font-size:11px;
+    color:#d8d8d8;
+}
+.tyl_hero_desc{
+    font-size:12px;
+    color:#c9c9c9;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+.tyl_hero_stat{
+    font-size:11px;
+    color:#f8d24a;
+}
+.tyl_hero_play{
+    position:absolute;
+    right:12px;
+    top:44%;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.65);
+    background:rgba(0,0,0,.35);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding-left:2px;
+    cursor:pointer;
+}
+
+/* ---------- 6. 会员到期提示卡 ---------- */
+.tyl_vip{
+    margin:10px 0 0;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 12px;
+    border-radius:12px;
+    background:linear-gradient(100deg,#3b3020,#221d13);
+}
+.tyl_vip_avatar{
+    flex-shrink:0;
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    overflow:hidden;
+    border:2px solid rgba(255,255,255,.85);
+    background-color:#fff;
+}
+.tyl_vip_info{
+    flex:1;
+    min-width:0;
+}
+.tyl_vip_title{
+    font-size:15px;
+    font-weight:600;
+}
+.tyl_vip_num{
+    color:#ffe08a;
+}
+.tyl_vip_desc{
+    font-size:11px;
+    color:#b3a894;
+    margin-top:3px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+.tyl_vip_btn{
+    flex-shrink:0;
+    font-size:13px;
+    font-weight:600;
+    color:#4a3410;
+    background:linear-gradient(180deg,#ffe7b0,#f7d78b);
+    border-radius:6px;
+    padding:8px 14px;
+    white-space:nowrap;
+}
+
+/* ---------- 7. 卡片网格（三列） ---------- */
+.tyl_cards{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px 8px;
+}
+.tyl_section{
+    display:flex;
+    flex-direction:column;
+}
+.tyl_section_head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:10px;
+}
+.tyl_section_head h3{
+    font-size:16px;
+}
+.tyl_section_more{
+    font-size:11px;
+    color:#9a9a9a;
+}
+.tyl_card{
+    flex:0 0 calc((100% - 16px) / 3);
+    min-width:0;
+    cursor:pointer;
+}
+.tyl_card_cover{
+    position:relative;
+    width:100%;
+    aspect-ratio:3 / 4;
+    border-radius:5px;
+    overflow:hidden;
+    background:linear-gradient(135deg,#2b2b3a,#1a1a1a);
+}
+.tyl_badge_row{
+    position:absolute;
+    top:6px;
+    left:6px;
+    right:6px;
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:4px;
+    z-index:1;
+}
+.tyl_badge{
+    font-size:10px;
+    color:#fff;
+    background:rgba(0,0,0,.55);
+    border-radius:3px;
+    padding:1px 4px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+.tyl_badge_rhs{
+    margin-left:auto;
+    background:#efe6d3;
+    color:#3a2c14;
+}
+.tyl_badge_vip{
+    background:#2a1f05;
+    color:#f8d24a;
+}
+.tyl_badge_new{
+    background:#f85959;
+    color:#fff;
+}
+.tyl_badge_ad{
+    margin-left:auto;
+    background:rgba(0,0,0,.5);
+    color:#ddd;
+}
+.tyl_card_title{
+    font-size:12px;
+    margin-top:6px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+.tyl_card_meta{
+    font-size:11px;
+    color:#8b8b8b;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+.tyl_progress{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:3px;
+    background:rgba(255,255,255,.25);
+}
+.tyl_progress_bar{
+    display:block;
+    height:100%;
+    background:#f85959;
+}
+.tyl_gcard{
+    flex:0 0 calc((100% - 16px) / 3);
+    min-width:0;
+    cursor:pointer;
+}
+.tyl_gcard_cover{
+    position:relative;
+    width:100%;
+    aspect-ratio:3 / 4;
+    border-radius:5px;
+    overflow:hidden;
+    background:linear-gradient(135deg,#22314a,#1a1a1a);
+}
+.tyl_gcard_title{
+    font-size:12px;
+    margin-top:6px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+.tyl_gcard_meta{
+    font-size:11px;
+    color:#8b8b8b;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+/* ---------- 8. 底部导航栏（SVG 图标） ---------- */
+.tyl_bottom_nav{
+    position:fixed;
+    left:50%;
+    bottom:0;
+    transform:translateX(-50%);
+    width:100%;
+    max-width:480px;
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+    background-color:#141414;
+    border-top:1px solid rgba(255,255,255,.07);
+    padding:8px 0 calc(8px + env(safe-area-inset-bottom));
+    z-index:999;
+}
+.tyl_nav_item{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:3px;
+    font-size:11px;
+    color:#8a8a8a;
+    transition:color .2s;
+}
+.tyl_nav_icon{
+    width:24px;
+    height:24px;
+    fill:currentColor;
+    transition:fill .2s;
+}
+.tyl_nav_txt{
+    line-height:1;
+}
+.tyl_nav_active{
+    color:#fff;
+    font-weight:700;
+}
+
+/* ---------- 9. 二级页标题栏 ---------- */
+.tyl_pagebar{
+    position:sticky;
+    top:0;
+    z-index:30;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    height:50px;
+    padding:0 10px;
+    background-color:#141414;
+    border-bottom:1px solid #1f1f1f;
+}
+.tyl_back{
+    width:32px;
+    height:32px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    border-radius:50%;
+}
+.tyl_back:hover{
+    background-color:#202020;
+}
+.tyl_pagebar_title{
+    flex:1;
+    min-width:0;
+    text-align:center;
+    font-size:16px;
+    font-weight:600;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+.tyl_pagebar_extra{
+    flex-shrink:0;
+    min-width:32px;
+    text-align:right;
+    font-size:13px;
+    color:#9a9a9a;
+}
+
+/* ---------- 10. 通用按钮 / 标签 ---------- */
+.tyl_btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    height:40px;
+    padding:0 18px;
+    border-radius:20px;
+    border:none;
+    background-color:#f85959;
+    color:#fff;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:opacity .2s,background .2s;
+}
+.tyl_btn:hover{
+    opacity:.9;
+}
+.tyl_btn:disabled{
+    opacity:.5;
+    cursor:not-allowed;
+}
+.tyl_btn_block{
+    width:100%;
+}
+.tyl_btn_ghost{
+    background:transparent;
+    border:1px solid #3a3a3a;
+    color:#e6e6e6;
+}
+.tyl_btn_gold{
+    background:linear-gradient(180deg,#ffe7b0,#f7d78b);
+    color:#4a3410;
+}
+.tyl_btn_dark{
+    background:#262626;
+    color:#e6e6e6;
+}
+.tyl_btn_sm{
+    height:30px;
+    padding:0 12px;
+    border-radius:15px;
+    font-size:12px;
+}
+.tyl_chips{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    overflow-x:auto;
+    scrollbar-width:none;
+    padding-bottom:2px;
+}
+.tyl_chips::-webkit-scrollbar{
+    display:none;
+}
+.tyl_chip{
+    flex-shrink:0;
+    font-size:13px;
+    color:#bdbdbd;
+    background-color:#232323;
+    border:1px solid transparent;
+    border-radius:15px;
+    padding:5px 12px;
+    white-space:nowrap;
+    cursor:pointer;
+}
+.tyl_chip_on{
+    color:#fff;
+    background-color:rgba(248,89,89,.16);
+    border-color:#f85959;
+}
+.tyl_empty{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:48px 0;
+    color:#7a7a7a;
+    font-size:13px;
+}
+.tyl_empty_icon{
+    width:56px;
+    height:56px;
+    opacity:.5;
+}
+.tyl_toast{
+    position:fixed;
+    left:50%;
+    bottom:90px;
+    transform:translateX(-50%);
+    background:#333;
+    color:#fff;
+    font-size:13px;
+    border-radius:6px;
+    padding:8px 18px;
+    z-index:2000;
+}
+
+/* ---------- 11. 列表页 ---------- */
+.tyl_list_filter{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    position:sticky;
+    top:50px;
+    z-index:20;
+    background-color:#141414;
+    padding:8px 0;
+}
+.tyl_list_sort{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:2px 0 10px;
+    overflow-x:auto;
+    scrollbar-width:none;
+    border-bottom:1px solid #1f1f1f;
+}
+.tyl_list_sort::-webkit-scrollbar{
+    display:none;
+}
+.tyl_sort_item{
+    font-size:13px;
+    color:#9a9a9a;
+    white-space:nowrap;
+    cursor:pointer;
+}
+.tyl_sort_on{
+    color:#f85959;
+    font-weight:600;
+}
+
+/* ---------- 12. 详情页 ---------- */
+.tyl_detail_hero{
+    position:relative;
+    height:260px;
+    margin:-12px -12px 0;
+    overflow:hidden;
+    background:linear-gradient(135deg,#3a1f1f,#141414);
+}
+.tyl_detail_mask{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top,rgba(20,20,20,1) 2%,rgba(20,20,20,.55) 45%,rgba(20,20,20,.15) 100%);
+}
+.tyl_detail_head{
+    display:flex;
+    gap:12px;
+    margin-top:-70px;
+    position:relative;
+    z-index:2;
+}
+.tyl_detail_poster{
+    flex:0 0 108px;
+    height:148px;
+    border-radius:8px;
+    overflow:hidden;
+    border:2px solid rgba(255,255,255,.12);
+    background-color:#222;
+}
+.tyl_detail_meta{
+    flex:1;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    gap:6px;
+    padding-bottom:4px;
+}
+.tyl_detail_name{
+    font-size:20px;
+}
+.tyl_detail_sub{
+    font-size:12px;
+    color:#b3b3b3;
+}
+.tyl_detail_score{
+    font-size:13px;
+    color:#f8d24a;
+    font-weight:600;
+}
+.tyl_detail_actions{
+    display:flex;
+    gap:10px;
+    margin-top:8px;
+}
+.tyl_detail_actions .tyl_btn{
+    flex:1;
+}
+.tyl_actors{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    scrollbar-width:none;
+    padding-bottom:2px;
+}
+.tyl_actors::-webkit-scrollbar{
+    display:none;
+}
+.tyl_actor{
+    flex-shrink:0;
+    width:60px;
+    text-align:center;
+}
+.tyl_actor_avatar{
+    width:56px;
+    height:56px;
+    border-radius:50%;
+    overflow:hidden;
+    margin:0 auto 6px;
+    background:linear-gradient(135deg,#333,#222);
+}
+.tyl_actor_name{
+    font-size:11px;
+    color:#bdbdbd;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+.tyl_episodes{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+.tyl_ep{
+    flex:0 0 calc((100% - 40px) / 6);
+    height:34px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    color:#cfcfcf;
+    background-color:#232323;
+    border-radius:5px;
+    cursor:pointer;
+}
+.tyl_ep_on{
+    background-color:#f85959;
+    color:#fff;
+}
+
+/* ---------- 13. 表单（登录 / 注册） ---------- */
+.tyl_auth_wrap{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    padding:32px 24px;
+    gap:18px;
+}
+.tyl_auth_brand{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    margin:18px 0 10px;
+}
+.tyl_auth_logo{
+    width:64px;
+    height:64px;
+    border-radius:18px;
+    background-color:#f85959;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px;
+    font-weight:700;
+    color:#fff;
+}
+.tyl_auth_title{
+    font-size:20px;
+}
+.tyl_auth_sub{
+    font-size:12px;
+    color:#8a8a8a;
+}
+.tyl_form{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+.tyl_field{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+.tyl_label{
+    font-size:12px;
+    color:#9a9a9a;
+}
+.tyl_input{
+    width:100%;
+    height:44px;
+    background-color:#1f1f1f;
+    border:1px solid #2f2f2f;
+    border-radius:8px;
+    padding:0 12px;
+    color:#fff;
+    font-size:14px;
+    outline:none;
+    transition:border-color .2s;
+}
+.tyl_input:focus{
+    border-color:#f85959;
+}
+.tyl_textarea{
+    min-height:96px;
+    padding:10px 12px;
+    line-height:1.5;
+    resize:vertical;
+}
+.tyl_input_row{
+    display:flex;
+    gap:8px;
+}
+.tyl_input_row .tyl_input{
+    flex:1;
+    min-width:0;
+}
+.tyl_code_btn{
+    flex-shrink:0;
+    height:44px;
+    padding:0 12px;
+    font-size:12px;
+    border-radius:8px;
+    background-color:#262626;
+    color:#f8d24a;
+    border:1px solid #333;
+    cursor:pointer;
+    white-space:nowrap;
+}
+.tyl_field_err{
+    font-size:12px;
+    color:#ff6b6b;
+}
+.tyl_check{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:12px;
+    color:#9a9a9a;
+}
+.tyl_check input{
+    width:15px;
+    height:15px;
+    accent-color:#f85959;
+}
+.tyl_auth_foot{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    font-size:13px;
+    color:#9a9a9a;
+    margin-top:4px;
+}
+.tyl_auth_foot a{
+    color:#f85959;
+}
+.tyl_auth_third{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+    margin-top:auto;
+    padding-top:20px;
+}
+.tyl_auth_third_txt{
+    font-size:11px;
+    color:#6f6f6f;
+}
+.tyl_third_row{
+    display:flex;
+    gap:26px;
+}
+.tyl_third_icon{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:16px;
+    background-color:#1f1f1f;
+    color:#bdbdbd;
+}
+
+/* ---------- 14. 个人中心 ---------- */
+.tyl_profile_head{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:18px 14px;
+    border-radius:14px;
+    background:linear-gradient(120deg,#3a2430,#1b1b1b);
+    margin-top:-12px;
+}
+.tyl_avatar_lg{
+    flex-shrink:0;
+    width:66px;
+    height:66px;
+    border-radius:50%;
+    overflow:hidden;
+    border:2px solid rgba(255,255,255,.18);
+    background-color:#333;
+}
+.tyl_profile_info{
+    flex:1;
+    min-width:0;
+}
+.tyl_profile_name{
+    font-size:18px;
+    font-weight:600;
+}
+.tyl_profile_id{
+    font-size:11px;
+    color:#a89ea6;
+    margin-top:4px;
+}
+.tyl_profile_badge{
+    display:inline-block;
+    margin-top:6px;
+    font-size:10px;
+    color:#4a3410;
+    background:linear-gradient(180deg,#ffe7b0,#f7d78b);
+    border-radius:3px;
+    padding:1px 6px;
+}
+.tyl_profile_stats{
+    display:flex;
+    background-color:#1b1b1b;
+    border-radius:12px;
+    padding:14px 0;
+}
+.tyl_stat_item{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+    border-right:1px solid #262626;
+}
+.tyl_stat_item:last-child{
+    border-right:none;
+}
+.tyl_stat_num{
+    font-size:18px;
+    font-weight:600;
+}
+.tyl_stat_txt{
+    font-size:11px;
+    color:#8a8a8a;
+}
+.tyl_menu_list{
+    background-color:#1b1b1b;
+    border-radius:12px;
+    overflow:hidden;
+}
+.tyl_menu_row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 14px;
+    font-size:14px;
+    border-bottom:1px solid #242424;
+    cursor:pointer;
+}
+.tyl_menu_row:last-child{
+    border-bottom:none;
+}
+.tyl_menu_row:hover{
+    background-color:#212121;
+}
+.tyl_menu_icon{
+    width:20px;
+    height:20px;
+    fill:#bdbdbd;
+    flex-shrink:0;
+}
+.tyl_menu_arrow{
+    margin-left:auto;
+    color:#5f5f5f;
+    font-size:14px;
+}
+.tyl_menu_val{
+    margin-left:auto;
+    font-size:12px;
+    color:#8a8a8a;
+}
+
+/* ---------- 15. 搜索结果页 ---------- */
+.tyl_sr_top{
+    position:sticky;
+    top:0;
+    z-index:30;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 12px;
+    background-color:#141414;
+}
+.tyl_sr_box{
+    flex:1;
+    min-width:0;
+    height:36px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    background-color:#2b2b2b;
+    border-radius:18px;
+    padding:0 12px;
+}
+.tyl_sr_input{
+    flex:1;
+    min-width:0;
+    background:transparent;
+    border:none;
+    outline:none;
+    color:#fff;
+    font-size:13px;
+}
+.tyl_sr_cancel{
+    flex-shrink:0;
+    font-size:13px;
+    color:#9a9a9a;
+}
+.tyl_sr_count{
+    font-size:12px;
+    color:#8a8a8a;
+    padding:2px 2px 0;
+}
+.tyl_sr_row{
+    display:flex;
+    gap:10px;
+    padding:12px 0;
+    border-bottom:1px solid #1f1f1f;
+    cursor:pointer;
+}
+.tyl_sr_cover{
+    flex:0 0 88px;
+    height:118px;
+    border-radius:6px;
+    overflow:hidden;
+    background-color:#222;
+}
+.tyl_sr_info{
+    flex:1;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+.tyl_sr_title{
+    font-size:15px;
+    font-weight:600;
+}
+.tyl_sr_desc{
+    font-size:12px;
+    color:#9a9a9a;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+}
+.tyl_sr_tags{
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+    margin-top:2px;
+}
+.tyl_sr_tag{
+    font-size:10px;
+    color:#bdbdbd;
+    background-color:#262626;
+    border-radius:3px;
+    padding:1px 5px;
+}
+.tyl_sr_play{
+    margin-top:auto;
+    align-self:flex-start;
+    font-size:11px;
+    color:#f85959;
+}
+
+/* ---------- 16. 关于帮助 ---------- */
+.tyl_about_head{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    padding:26px 0 18px;
+}
+.tyl_about_logo{
+    width:70px;
+    height:70px;
+    border-radius:20px;
+    background-color:#f85959;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:36px;
+    font-weight:700;
+}
+.tyl_about_ver{
+    font-size:12px;
+    color:#8a8a8a;
+}
+.tyl_faq{
+    background-color:#1b1b1b;
+    border-radius:12px;
+    overflow:hidden;
+}
+.tyl_faq_item{
+    border-bottom:1px solid #242424;
+}
+.tyl_faq_item:last-child{
+    border-bottom:none;
+}
+.tyl_faq_q{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:14px;
+    font-size:14px;
+    cursor:pointer;
+}
+.tyl_faq_q::after{
+    content:"+";
+    margin-left:auto;
+    color:#8a8a8a;
+    font-size:16px;
+}
+.tyl_faq_open .tyl_faq_q::after{
+    content:"−";
+}
+.tyl_faq_a{
+    display:none;
+    padding:0 14px 14px;
+    font-size:12px;
+    line-height:1.7;
+    color:#9a9a9a;
+}
+.tyl_faq_open .tyl_faq_a{
+    display:block;
+}
+.tyl_about_row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px;
+    font-size:14px;
+}
+.tyl_about_row span{
+    color:#8a8a8a;
+    font-size:13px;
+}
+
+/* ======================================================
+   17. 搜索页 / 问AI 浮层页
+   ====================================================== */
+.tyl_page{
+    position:fixed;
+    top:0;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:100%;
+    max-width:480px;
+    background-color:#141414;
+    display:none;
+    flex-direction:column;
+    z-index:1000;
+}
+.tyl_page_show{
+    display:flex;
+}
+.tyl_ai_eye{
+    display:block;
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background-color:#fff;
+}
+.tyl_sp_top{
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 12px;
+    background-color:#141414;
+}
+.tyl_ai_entry{
+    flex-shrink:0;
+    width:36px;
+    height:36px;
+    border-radius:10px;
+    background-color:#202020;
+    border:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    cursor:pointer;
+}
+.tyl_ai_entry:hover{
+    background-color:#2a2a2a;
+}
+.tyl_sp_search{
+    flex:1;
+    min-width:0;
+    height:36px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    background-color:#2b2b2b;
+    border-radius:18px;
+    padding:0 12px;
+}
+.tyl_sp_input{
+    flex:1;
+    min-width:0;
+    background:transparent;
+    border:none;
+    outline:none;
+    color:#e6e6e6;
+    font-size:14px;
+}
+.tyl_sp_input::placeholder{
+    color:#9a9a9a;
+}
+.tyl_sp_mic{
+    flex-shrink:0;
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    background:transparent;
+    border:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+}
+.tyl_sp_btn{
+    flex-shrink:0;
+    font-size:15px;
+    color:#f85959;
+    font-weight:600;
+}
+.tyl_sp_scroll{
+    flex:1;
+    min-height:0;
+    overflow-y:auto;
+    padding:4px 0 28px;
+}
+.tyl_sp_block{
+    padding:12px 12px 0;
+}
+.tyl_sp_head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:10px;
+}
+.tyl_sp_head h3{
+    font-size:15px;
+    font-weight:600;
+}
+.tyl_sp_sub{
+    font-size:12px;
+    color:#9a9a9a;
+    font-weight:400;
+}
+.tyl_sp_clear,
+.tyl_sp_refresh{
+    background:transparent;
+    border:none;
+    color:#8a8a8a;
+    font-size:15px;
+    cursor:pointer;
+}
+.tyl_sp_tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+.tyl_sp_tags a{
+    font-size:13px;
+    color:#cfcfcf;
+    background-color:#262626;
+    border-radius:15px;
+    padding:6px 12px;
+    white-space:nowrap;
+}
+.tyl_tagdot{
+    font-size:10px;
+    color:#f85959;
+}
+.tyl_sp_tabs{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    overflow-x:auto;
+    scrollbar-width:none;
+    padding:4px 0 14px;
+}
+.tyl_sp_tabs::-webkit-scrollbar{
+    display:none;
+}
+.tyl_sp_tab{
+    font-size:14px;
+    color:#9a9a9a;
+    white-space:nowrap;
+}
+.tyl_sp_tab_on{
+    color:#fff;
+    font-weight:600;
+}
+.tyl_sp_grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px 8px;
+}
+.tyl_ai_top{
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:12px;
+    background-color:#141414;
+}
+.tyl_page_back{
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    background:transparent;
+    border:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+}
+.tyl_ai_titlerow{
+    display:flex;
+    align-items:center;
+    gap:7px;
+}
+.tyl_ai_logo{
+    width:26px;
+    height:26px;
+    border-radius:8px;
+    background-color:#202020;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+}
+.tyl_ai_name{
+    font-size:17px;
+    font-weight:600;
+}
+.tyl_ai_badge{
+    font-size:10px;
+    color:#fff;
+    background:linear-gradient(90deg,#5b8def,#8b5cf6);
+    border-radius:4px;
+    padding:1px 5px;
+}
+.tyl_ai_scroll{
+    flex:1;
+    min-height:0;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+}
+.tyl_ai_continue{
+    padding:8px 12px 0;
+}
+.tyl_ai_continue_head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-size:13px;
+    margin-bottom:8px;
+}
+.tyl_ai_continue_head span{
+    font-size:11px;
+    color:#8a8a8a;
+    font-weight:400;
+}
+.tyl_ai_continue_card{
+    position:relative;
+    display:flex;
+    gap:10px;
+    padding:10px;
+    border-radius:10px;
+    background:linear-gradient(100deg,#241d30,#17151f);
+    overflow:hidden;
+}
+.tyl_ai_continue_cover{
+    flex:0 0 90px;
+    height:112px;
+    border-radius:6px;
+    overflow:hidden;
+    background-color:#222;
+}
+.tyl_ai_continue_info{
+    flex:1;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:5px;
+}
+.tyl_ai_continue_info h4{
+    font-size:17px;
+}
+.tyl_ai_continue_info p{
+    font-size:11px;
+    color:#9a9a9a;
+}
+.tyl_ai_continue_btn{
+    align-self:flex-start;
+    margin-top:6px;
+    font-size:12px;
+    color:#1a1a1a;
+    background:linear-gradient(180deg,#ffe7b0,#f7d78b);
+    border-radius:14px;
+    padding:5px 10px;
+    font-weight:600;
+    white-space:nowrap;
+}
+.tyl_ai_continue_close{
+    position:absolute;
+    top:8px;
+    right:8px;
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    background:rgba(0,0,0,.4);
+    border:none;
+    color:#fff;
+    font-size:14px;
+    line-height:1;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.tyl_ai_reco{
+    padding:16px 12px 0;
+}
+.tyl_ai_reco h3{
+    font-size:15px;
+    margin-bottom:10px;
+}
+.tyl_ai_reco_grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px 8px;
+}
+.tyl_ai_msgs{
+    padding:18px 12px 4px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+.tyl_msg{
+    display:flex;
+    gap:8px;
+    align-items:flex-start;
+    max-width:100%;
+}
+.tyl_msg_user{
+    flex-direction:row-reverse;
+}
+.tyl_msg_avatar{
+    flex-shrink:0;
+    width:30px;
+    height:30px;
+    border-radius:8px;
+    background-color:#202020;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+}
+.tyl_msg_avatar .tyl_ai_eye{
+    width:4px;
+    height:4px;
+}
+.tyl_msg_bubble{
+    max-width:76%;
+    padding:9px 12px;
+    border-radius:12px;
+    font-size:13px;
+    line-height:1.55;
+    background-color:#242424;
+    color:#ececec;
+    white-space:pre-wrap;
+    word-break:break-word;
+}
+.tyl_msg_ai .tyl_msg_bubble{
+    border-top-left-radius:4px;
+}
+.tyl_msg_user .tyl_msg_bubble{
+    background:linear-gradient(135deg,#f85959,#ff6a6a);
+    color:#fff;
+    border-top-right-radius:4px;
+}
+.tyl_msg_typing{
+    display:inline-flex;
+    gap:4px;
+    align-items:center;
+    padding:2px 0;
+}
+.tyl_msg_typing span{
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background-color:#aaa;
+    animation:tyl_dot 1.2s infinite;
+}
+.tyl_msg_typing span:nth-child(2){
+    animation-delay:.2s;
+}
+.tyl_msg_typing span:nth-child(3){
+    animation-delay:.4s;
+}
+@keyframes tyl_dot{
+    0%,60%,100%{opacity:.3;transform:translateY(0);}
+    30%{opacity:1;transform:translateY(-3px);}
+}
+.tyl_ai_chips{
+    padding:12px 12px 18px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+.tyl_ai_chip{
+    font-size:12px;
+    color:#cfcfcf;
+    background-color:#232323;
+    border:1px solid #333;
+    border-radius:14px;
+    padding:6px 12px;
+    cursor:pointer;
+    white-space:nowrap;
+}
+.tyl_ai_inputbar{
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    background-color:#141414;
+    border-top:1px solid rgba(255,255,255,.07);
+}
+.tyl_ai_plus{
+    flex-shrink:0;
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    background-color:#262626;
+    border:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+}
+.tyl_ai_input{
+    flex:1;
+    min-width:0;
+    height:38px;
+    background-color:#262626;
+    border:1px solid #333;
+    border-radius:19px;
+    padding:0 14px;
+    color:#fff;
+    font-size:14px;
+    outline:none;
+}
+.tyl_ai_input::placeholder{
+    color:#8a8a8a;
+}
+.tyl_ai_send{
+    flex-shrink:0;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background-color:#f85959;
+    border:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+}
+.tyl_ai_send:active{
+    background-color:#ff6a6a;
+}
+
+/* ======================================================
+   18. 后台管理（桌面端）
+   ====================================================== */
+.adm_body{
+    display:block;
+    background-color:#0f1115;
+    color:#e6e8ec;
+    min-height:100vh;
+}
+.adm_layout{
+    display:flex;
+    min-height:100vh;
+}
+.adm_side{
+    flex-shrink:0;
+    width:210px;
+    background-color:#151821;
+    border-right:1px solid #23262f;
+    display:flex;
+    flex-direction:column;
+    position:sticky;
+    top:0;
+    height:100vh;
+}
+.adm_brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    height:56px;
+    padding:0 18px;
+    border-bottom:1px solid #23262f;
+    font-size:16px;
+    font-weight:700;
+}
+.adm_brand_mark{
+    width:28px;
+    height:28px;
+    border-radius:8px;
+    background-color:#f85959;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:14px;
+    font-weight:700;
+}
+.adm_nav{
+    flex:1;
+    overflow-y:auto;
+    padding:10px 0;
+}
+.adm_nav_group{
+    padding:12px 18px 6px;
+    font-size:11px;
+    color:#5f6775;
+    letter-spacing:1px;
+}
+.adm_nav_link{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:11px 18px;
+    font-size:14px;
+    color:#a9b0bd;
+    border-left:3px solid transparent;
+    transition:background .2s,color .2s;
+}
+.adm_nav_link:hover{
+    background-color:#1b1f29;
+    color:#e6e8ec;
+}
+.adm_nav_link_on{
+    color:#fff;
+    background-color:rgba(248,89,89,.12);
+    border-left-color:#f85959;
+}
+.adm_nav_icon{
+    width:18px;
+    height:18px;
+    fill:currentColor;
+    flex-shrink:0;
+}
+.adm_side_foot{
+    padding:14px 18px;
+    border-top:1px solid #23262f;
+    font-size:12px;
+    color:#6b7382;
+}
+.adm_main{
+    flex:1;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+}
+.adm_topbar{
+    flex-shrink:0;
+    height:56px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:0 20px;
+    background-color:#151821;
+    border-bottom:1px solid #23262f;
+    position:sticky;
+    top:0;
+    z-index:20;
+}
+.adm_crumb{
+    font-size:13px;
+    color:#8f97a5;
+}
+.adm_crumb b{
+    color:#e6e8ec;
+    font-weight:500;
+}
+.adm_userbox{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:13px;
+    color:#c2c8d2;
+}
+.adm_avatar{
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    background-color:#f85959;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    font-weight:700;
+    color:#fff;
+}
+.adm_content{
+    flex:1;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+.adm_page_head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+}
+.adm_page_title{
+    font-size:19px;
+    font-weight:600;
+}
+.adm_page_desc{
+    font-size:12px;
+    color:#7d8593;
+    margin-top:4px;
+}
+.adm_cards{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+}
+.adm_card{
+    flex:1 1 200px;
+    background-color:#171b24;
+    border:1px solid #23262f;
+    border-radius:10px;
+    padding:16px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+.adm_card_top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-size:13px;
+    color:#8f97a5;
+}
+.adm_card_num{
+    font-size:26px;
+    font-weight:700;
+    letter-spacing:.5px;
+}
+.adm_card_sub{
+    font-size:12px;
+    color:#6b7382;
+}
+.adm_card_up{
+    color:#4ade80;
+}
+.adm_card_down{
+    color:#ff7a7a;
+}
+.adm_panel{
+    background-color:#171b24;
+    border:1px solid #23262f;
+    border-radius:10px;
+    padding:16px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+.adm_panel_head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+}
+.adm_panel_title{
+    font-size:15px;
+    font-weight:600;
+}
+.adm_panel_sub{
+    font-size:12px;
+    color:#7d8593;
+}
+.adm_chart{
+    width:100%;
+    height:300px;
+}
+.adm_toolbar{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+.adm_input{
+    height:34px;
+    background-color:#0f131a;
+    border:1px solid #2a2f3a;
+    border-radius:6px;
+    padding:0 10px;
+    color:#e6e8ec;
+    font-size:13px;
+    outline:none;
+}
+.adm_input:focus{
+    border-color:#f85959;
+}
+.adm_input_grow{
+    flex:1 1 180px;
+    min-width:0;
+}
+.adm_select{
+    height:34px;
+    background-color:#0f131a;
+    border:1px solid #2a2f3a;
+    border-radius:6px;
+    padding:0 8px;
+    color:#e6e8ec;
+    font-size:13px;
+    outline:none;
+}
+.adm_btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    height:34px;
+    padding:0 14px;
+    border-radius:6px;
+    border:1px solid transparent;
+    font-size:13px;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:opacity .2s;
+}
+.adm_btn:hover{
+    opacity:.88;
+}
+.adm_btn_primary{
+    background-color:#f85959;
+    color:#fff;
+}
+.adm_btn_ghost{
+    background-color:transparent;
+    border-color:#2f3542;
+    color:#c9cfda;
+}
+.adm_btn_danger{
+    background-color:transparent;
+    border-color:#6b2b2b;
+    color:#ff7a7a;
+}
+.adm_btn_sm{
+    height:26px;
+    padding:0 9px;
+    font-size:12px;
+    border-radius:4px;
+}
+.adm_table_wrap{
+    width:100%;
+    overflow-x:auto;
+}
+.adm_table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+    white-space:nowrap;
+}
+.adm_table th{
+    text-align:left;
+    font-weight:500;
+    color:#8f97a5;
+    padding:10px 8px;
+    border-bottom:1px solid #242936;
+    background-color:#141821;
+}
+.adm_table td{
+    padding:9px 8px;
+    border-bottom:1px solid #1e222c;
+    color:#cbd2dd;
+}
+.adm_table tr:hover td{
+    background-color:#1b202a;
+}
+.adm_table_name{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#e6e8ec;
+}
+.adm_thumb{
+    width:38px;
+    height:50px;
+    border-radius:4px;
+    overflow:hidden;
+    background-color:#222;
+    flex-shrink:0;
+}
+.adm_pill{
+    display:inline-block;
+    font-size:11px;
+    border-radius:10px;
+    padding:1px 8px;
+}
+.adm_pill_on{
+    color:#4ade80;
+    background-color:rgba(74,222,128,.12);
+}
+.adm_pill_off{
+    color:#8f97a5;
+    background-color:rgba(143,151,165,.12);
+}
+.adm_pill_vip{
+    color:#f8d24a;
+    background-color:rgba(248,210,74,.12);
+}
+.adm_pager{
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:8px;
+    font-size:13px;
+    color:#8f97a5;
+}
+.adm_pager_btn{
+    min-width:30px;
+    height:30px;
+    padding:0 8px;
+    border-radius:5px;
+    border:1px solid #2a2f3a;
+    background-color:transparent;
+    color:#c9cfda;
+    font-size:13px;
+    cursor:pointer;
+}
+.adm_pager_btn_on{
+    background-color:#f85959;
+    border-color:#f85959;
+    color:#fff;
+}
+.adm_pager_btn:disabled{
+    opacity:.4;
+    cursor:not-allowed;
+}
+.adm_form{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    max-width:760px;
+}
+.adm_form_row{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+}
+.adm_field{
+    flex:1 1 220px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+.adm_field_full{
+    flex-basis:100%;
+}
+.adm_label{
+    font-size:12px;
+    color:#8f97a5;
+}
+.adm_label em{
+    color:#f85959;
+    font-style:normal;
+}
+.adm_hint{
+    font-size:11px;
+    color:#6b7382;
+}
+.adm_form_foot{
+    display:flex;
+    gap:10px;
+    padding-top:6px;
+}
+.adm_modal_mask{
+    position:fixed;
+    inset:0;
+    background-color:rgba(0,0,0,.55);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:3000;
+}
+.adm_modal_mask_show{
+    display:flex;
+}
+.adm_modal{
+    width:min(400px,calc(100% - 32px));
+    background-color:#171b24;
+    border:1px solid #2a2f3a;
+    border-radius:10px;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+.adm_modal_title{
+    font-size:16px;
+    font-weight:600;
+}
+.adm_modal_txt{
+    font-size:13px;
+    color:#a9b0bd;
+    line-height:1.6;
+}
+.adm_modal_foot{
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+}
+.adm_modal .adm_field{
+    flex:0 0 auto;
+}
+.adm_modal .adm_input,
+.adm_modal .adm_select{
+    width:100%;
+}
+
+/* ---------- 19. 打开方式提示条 ---------- */
+.tyl_envbar{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    z-index:9999;
+    background-color:#3a1d1d;
+    border-bottom:1px solid #7a3333;
+    color:#ffd7d7;
+    font-size:12px;
+    line-height:1.6;
+    padding:8px 14px;
+}
+.tyl_envbar b{
+    color:#ff8f8f;
+}
+.tyl_envbar code{
+    background-color:#1c1010;
+    border-radius:3px;
+    padding:1px 4px;
+    color:#ffe08a;
+}
+
+/* ---------- 19. 回到顶部 / 图形验证码 / 轮播 ---------- */
+.tyl_top_btn{
+    position:fixed;
+    right:14px;
+    bottom:96px;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    border:none;
+    background-color:rgba(248,89,89,.9);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(8px);
+    transition:opacity .25s,transform .25s,visibility .25s;
+    z-index:900;
+    box-shadow:0 4px 12px rgba(0,0,0,.4);
+}
+.tyl_top_btn_show{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+}
+.tyl_captcha{
+    flex-shrink:0;
+    width:104px;
+    height:44px;
+    border-radius:8px;
+    background-color:#e8e8e8;
+    cursor:pointer;
+}
+.tyl_carousel{
+    position:relative;
+    width:100%;
+    height:150px;
+    border-radius:10px;
+    overflow:hidden;
+    background-color:#1d1d1d;
+}
+.tyl_carousel_track{
+    display:flex;
+    width:100%;
+    height:100%;
+}
+.tyl_carousel_item{
+    position:relative;
+    flex:0 0 100%;
+    width:100%;
+    height:100%;
+    display:block;
+}
+.tyl_carousel_item img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+.tyl_carousel_mask{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to right,rgba(0,0,0,.72),rgba(0,0,0,.15) 70%);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:6px;
+    padding:0 14px;
+}
+.tyl_carousel_title{
+    font-size:15px;
+    font-weight:600;
+    color:#fff;
+    text-shadow:0 2px 6px rgba(0,0,0,.6);
+}
+.tyl_carousel_sub{
+    font-size:11px;
+    color:#cfcfcf;
+}
+.tyl_carousel_dots{
+    position:absolute;
+    left:auto;
+    right:12px;
+    bottom:10px;
+    width:auto;
+    display:flex;
+    gap:5px;
+    z-index:10;
+}
+.tyl_carousel_dot{
+    width:6px;
+    height:6px;
+    margin:0;
+    border-radius:3px;
+    opacity:1;
+    background-color:rgba(255,255,255,.45);
+    transition:width .25s,background .25s;
+    cursor:pointer;
+}
+.tyl_carousel_dot_on{
+    width:16px;
+    background-color:#f85959;
+}
+
+/* ---------- 20. 小屏适配 ---------- */
+@media(max-width:820px){
+    .adm_side{
+        display:none;
+    }
+    .adm_content{
+        padding:14px;
+    }
+    .adm_cards{
+        gap:10px;
+    }
+    .adm_card{
+        flex:1 1 calc(50% - 10px);
+        padding:12px;
+    }
+    .adm_card_num{
+        font-size:22px;
+    }
+    .adm_chart{
+        height:240px;
+    }
+}
+@media(max-width:360px){
+    .tyl_search_tag{
+        display:none;
+    }
+    .tyl_topnav_link{
+        font-size:15px;
+    }
+    .tyl_topnav_active{
+        font-size:18px;
+    }
+    .tyl_hero{
+        height:220px;
+    }
+    .tyl_nav_icon{
+        width:22px;
+        height:22px;
+    }
+    .tyl_ai_continue_cover{
+        flex-basis:78px;
+        height:96px;
+    }
+}

@@ -1,0 +1,180 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>新增/编辑剧集 · 优酷后台 | 24001010330 滕依灵</title>
+    <link rel="stylesheet" href="css/tyl.css?v=20261207">
+</head>
+<body class="adm_body">
+    <div class="adm_layout">
+        <aside class="adm_side">
+            <div class="adm_brand"><span class="adm_brand_mark">优</span>优酷后台</div>
+            <nav class="adm_nav">
+                <div class="adm_nav_group">数据</div>
+                <a href="admin-dashboard.html" class="adm_nav_link">
+                    <svg class="adm_nav_icon" viewBox="0 0 24 24"><path d="M3 3h8v8H3V3zm10 0h8v5h-8V3zM3 13h8v8H3v-8zm10-3h8v11h-8V10z"/></svg>
+                    仪表盘
+                </a>
+                <div class="adm_nav_group">运营</div>
+                <a href="admin-list.html" class="adm_nav_link">
+                    <svg class="adm_nav_icon" viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 011 1v14a1 1 0 01-1 1H4a1 1 0 01-1-1V5a1 1 0 011-1zm2 2v2h2V6H6zm8 0v2h2V6h-2zM6 16v2h2v-2H6zm8 0v2h2v-2h-2zM10 9l5 3-5 3V9z"/></svg>
+                    内容管理
+                </a>
+                <a href="admin-edit.html" class="adm_nav_link adm_nav_link_on">
+                    <svg class="adm_nav_icon" viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5z"/></svg>
+                    新增剧集
+                </a>
+                <a href="admin-user.html" class="adm_nav_link">
+                    <svg class="adm_nav_icon" viewBox="0 0 24 24"><path d="M12 11a4 4 0 100-8 4 4 0 000 8zm-7 10a7 7 0 0114 0H5z"/></svg>
+                    用户管理
+                </a>
+                <a href="admin-banner.html" class="adm_nav_link">
+                    <svg class="adm_nav_icon" viewBox="0 0 24 24"><path d="M3 6h18v4H3V6zm0 6h12v6H3v-6zm14 0h4v6h-4v-6z"/></svg>
+                    轮播管理
+                </a>
+                <div class="adm_nav_group">其他</div>
+                <a href="index.html" class="adm_nav_link">
+                    <svg class="adm_nav_icon" viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6h-4v6H6v-9H3l9-8z"/></svg>
+                    返回前台
+                </a>
+            </nav>
+            <div class="adm_side_foot">24001010330 滕依灵</div>
+        </aside>
+
+        <div class="adm_main">
+            <header class="adm_topbar">
+                <div class="adm_crumb">运营 / <b class="adm_edit_crumb">新增剧集</b></div>
+                <div class="adm_userbox"><span class="adm_avatar">T</span><span>滕依灵</span></div>
+            </header>
+
+            <main class="adm_content">
+                <div class="adm_page_head">
+                    <div>
+                        <h1 class="adm_page_title adm_edit_title_h">新增剧集</h1>
+                        <p class="adm_page_desc">带 <em style="color:#f85959;font-style:normal;">*</em> 为必填项，保存后写入 SQLite 数据库</p>
+                    </div>
+                    <a href="admin-list.html" class="adm_btn adm_btn_ghost">返回列表</a>
+                </div>
+
+                <section class="adm_panel">
+                    <form class="adm_form adm_edit_form" novalidate>
+                        <div class="adm_form_row">
+                            <div class="adm_field">
+                                <label class="adm_label">剧集名称 <em>*</em></label>
+                                <input class="adm_input adm_edit_name" type="text" maxlength="30" placeholder="如：嫁金钗">
+                            </div>
+                            <div class="adm_field">
+                                <label class="adm_label">类型 <em>*</em></label>
+                                <select class="adm_select adm_edit_type">
+                                    <option value="电视剧">电视剧</option>
+                                    <option value="电影">电影</option>
+                                    <option value="综艺">综艺</option>
+                                    <option value="动漫">动漫</option>
+                                    <option value="少儿">少儿</option>
+                                    <option value="纪录片">纪录片</option>
+                                    <option value="短剧">短剧</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="adm_form_row">
+                            <div class="adm_field">
+                                <label class="adm_label">年份</label>
+                                <input class="adm_input adm_edit_year" type="number" min="1990" max="2030" value="2026">
+                            </div>
+                            <div class="adm_field">
+                                <label class="adm_label">地区</label>
+                                <input class="adm_input adm_edit_area" type="text" value="中国">
+                            </div>
+                            <div class="adm_field">
+                                <label class="adm_label">状态</label>
+                                <select class="adm_select adm_edit_status">
+                                    <option value="更新中">更新中</option>
+                                    <option value="已完结">已完结</option>
+                                    <option value="待播">待播</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="adm_form_row">
+                            <div class="adm_field">
+                                <label class="adm_label">集数文案</label>
+                                <input class="adm_input adm_edit_eps" type="text" placeholder="如：更新至8集 / 20集全">
+                            </div>
+                            <div class="adm_field">
+                                <label class="adm_label">集数（数字）</label>
+                                <input class="adm_input adm_edit_epcount" type="number" min="0" value="0">
+                            </div>
+                            <div class="adm_field">
+                                <label class="adm_label">评分（0-10）</label>
+                                <input class="adm_input adm_edit_score" type="number" min="0" max="10" step="0.1" value="0">
+                            </div>
+                        </div>
+
+                        <div class="adm_form_row">
+                            <div class="adm_field">
+                                <label class="adm_label">热度</label>
+                                <input class="adm_input adm_edit_heat" type="number" min="0" value="6000">
+                            </div>
+                            <div class="adm_field">
+                                <label class="adm_label">播放量（万）</label>
+                                <input class="adm_input adm_edit_play" type="number" min="0" value="0">
+                            </div>
+                            <div class="adm_field">
+                                <label class="adm_label">封面路径 <em>*</em></label>
+                                <input class="adm_input adm_edit_cover" type="text" placeholder="images/hero.jpg">
+                            </div>
+                        </div>
+
+                        <div class="adm_form_row">
+                            <div class="adm_field">
+                                <label class="adm_label">标签（逗号分隔）</label>
+                                <input class="adm_input adm_edit_tags" type="text" placeholder="独播,古装,爱情">
+                            </div>
+                            <div class="adm_field">
+                                <label class="adm_label">演员（逗号分隔）</label>
+                                <input class="adm_input adm_edit_actors" type="text" placeholder="沈栀,陆时衍">
+                            </div>
+                        </div>
+
+                        <div class="adm_form_row">
+                            <div class="adm_field adm_field_full">
+                                <label class="adm_label">剧情简介</label>
+                                <textarea class="adm_input adm_edit_desc" style="height:96px;padding:10px;resize:vertical;" placeholder="请输入剧情简介"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="adm_form_row">
+                            <div class="adm_field">
+                                <label class="adm_label">标记</label>
+                                <label class="tyl_check" style="margin-top:6px;">
+                                    <input type="checkbox" class="adm_edit_exclusive"><span>独家（独播）</span>
+                                </label>
+                                <label class="tyl_check" style="margin-top:8px;">
+                                    <input type="checkbox" class="adm_edit_vip"><span>VIP 会员内容</span>
+                                </label>
+                            </div>
+                            <div class="adm_field">
+                                <label class="adm_label">封面预览</label>
+                                <div class="adm_thumb adm_edit_preview" style="width:64px;height:84px;"></div>
+                            </div>
+                        </div>
+
+                        <div class="adm_field_err tyl_reg_err" style="display:none;color:#ff7a7a;font-size:12px;"></div>
+
+                        <div class="adm_form_foot">
+                            <button type="submit" class="adm_btn adm_btn_primary adm_edit_save">保存</button>
+                            <a href="admin-list.html" class="adm_btn adm_btn_ghost">取消</a>
+                        </div>
+                    </form>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/api.js?v=20261207"></script>
+    <script src="js/common.js?v=20261207"></script>
+    <script src="js/admin-edit.js?v=20261207"></script>
+</body>
+</html>

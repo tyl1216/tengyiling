@@ -1,8 +1,12 @@
-# 排除 Superpowers 框架文件（不属于游戏项目）
-rules/
-superpowers/
-skills/
+# 依赖
+node_modules/
 
-# 系统文件
-.DS_Store
-Thumbs.db
+# SQLite 运行库（首次启动自动生成，种子数据见 data/*.json）
+server/tyl.sqlite
+server/tyl.sqlite-*
+
+# 临时文件
+*.log
+.uploads/
+.vscode/
+.trae-html-share-packages/

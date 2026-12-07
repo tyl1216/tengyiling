@@ -1,0 +1,135 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>用户管理 · 优酷后台 | 24001010330 滕依灵</title>
+    <link rel="stylesheet" href="css/tyl.css?v=20261207">
+</head>
+<body class="adm_body">
+    <div class="adm_layout">
+        <aside class="adm_side">
+            <div class="adm_brand"><span class="adm_brand_mark">优</span>优酷后台</div>
+            <nav class="adm_nav">
+                <div class="adm_nav_group">数据</div>
+                <a href="admin-dashboard.html" class="adm_nav_link">
+                    <svg class="adm_nav_icon" viewBox="0 0 24 24"><path d="M3 3h8v8H3V3zm10 0h8v5h-8V3zM3 13h8v8H3v-8zm10-3h8v11h-8V10z"/></svg>
+                    仪表盘
+                </a>
+                <div class="adm_nav_group">运营</div>
+                <a href="admin-list.html" class="adm_nav_link">
+                    <svg class="adm_nav_icon" viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 011 1v14a1 1 0 01-1 1H4a1 1 0 01-1-1V5a1 1 0 011-1zm2 2v2h2V6H6zm8 0v2h2V6h-2zM6 16v2h2v-2H6zm8 0v2h2v-2h-2zM10 9l5 3-5 3V9z"/></svg>
+                    内容管理
+                </a>
+                <a href="admin-edit.html" class="adm_nav_link">
+                    <svg class="adm_nav_icon" viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5z"/></svg>
+                    新增剧集
+                </a>
+                <a href="admin-user.html" class="adm_nav_link adm_nav_link_on">
+                    <svg class="adm_nav_icon" viewBox="0 0 24 24"><path d="M12 11a4 4 0 100-8 4 4 0 000 8zm-7 10a7 7 0 0114 0H5z"/></svg>
+                    用户管理
+                </a>
+                <a href="admin-banner.html" class="adm_nav_link">
+                    <svg class="adm_nav_icon" viewBox="0 0 24 24"><path d="M3 6h18v4H3V6zm0 6h12v6H3v-6zm14 0h4v6h-4v-6z"/></svg>
+                    轮播管理
+                </a>
+                <div class="adm_nav_group">其他</div>
+                <a href="index.html" class="adm_nav_link">
+                    <svg class="adm_nav_icon" viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6h-4v6H6v-9H3l9-8z"/></svg>
+                    返回前台
+                </a>
+            </nav>
+            <div class="adm_side_foot">24001010330 滕依灵</div>
+        </aside>
+
+        <div class="adm_main">
+            <header class="adm_topbar">
+                <div class="adm_crumb">运营 / <b>用户管理</b></div>
+                <div class="adm_userbox"><span class="adm_avatar">T</span><span>滕依灵</span></div>
+            </header>
+
+            <main class="adm_content">
+                <div class="adm_page_head">
+                    <div>
+                        <h1 class="adm_page_title">用户管理</h1>
+                        <p class="adm_page_desc">支持新增、编辑、删除用户，可禁用/启用账号</p>
+                    </div>
+                    <div class="adm_toolbar">
+                        <button class="adm_btn adm_btn_ghost adm_user_reset">恢复默认数据</button>
+                        <button class="adm_btn adm_btn_primary adm_user_add">+ 新增用户</button>
+                    </div>
+                </div>
+
+                <section class="adm_panel">
+                    <div class="adm_toolbar">
+                        <input class="adm_input adm_input_grow adm_user_search" type="text" placeholder="搜索昵称 / 手机号">
+                        <select class="adm_select adm_user_status">
+                            <option value="">全部状态</option>
+                            <option value="正常">正常</option>
+                            <option value="禁用">禁用</option>
+                        </select>
+                    </div>
+                    <div class="adm_table_wrap">
+                        <table class="adm_table">
+                            <thead>
+                                <tr>
+                                    <th>用户</th>
+                                    <th>手机号</th>
+                                    <th>等级</th>
+                                    <th>会员</th>
+                                    <th>注册时间</th>
+                                    <th>最近登录</th>
+                                    <th>状态</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody class="adm_user_body"></tbody>
+                        </table>
+                    </div>
+                    <div class="adm_pager adm_user_pager"></div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- 新增 / 编辑用户弹窗 -->
+    <div class="adm_modal_mask adm_user_modal">
+        <div class="adm_modal">
+            <div class="adm_modal_title adm_user_modal_title">新增用户</div>
+            <div class="adm_field">
+                <label class="adm_label">昵称 <em>*</em></label>
+                <input class="adm_input adm_user_nick" type="text" maxlength="12" placeholder="请输入昵称">
+            </div>
+            <div class="adm_field">
+                <label class="adm_label">手机号 <em>*</em></label>
+                <input class="adm_input adm_user_phone" type="text" maxlength="11" placeholder="11位手机号">
+            </div>
+            <div class="adm_form_row">
+                <div class="adm_field">
+                    <label class="adm_label">等级</label>
+                    <input class="adm_input adm_user_level" type="number" min="1" max="10" value="1">
+                </div>
+                <div class="adm_field">
+                    <label class="adm_label">状态</label>
+                    <select class="adm_select adm_user_status2">
+                        <option value="正常">正常</option>
+                        <option value="禁用">禁用</option>
+                    </select>
+                </div>
+            </div>
+            <label class="tyl_check">
+                <input type="checkbox" class="adm_user_vip"><span>开通会员</span>
+            </label>
+            <div class="adm_field_err adm_user_err" style="display:none;color:#ff7a7a;font-size:12px;"></div>
+            <div class="adm_modal_foot">
+                <button class="adm_btn adm_btn_ghost adm_user_cancel">取消</button>
+                <button class="adm_btn adm_btn_primary adm_user_save">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js?v=20261207"></script>
+    <script src="js/common.js?v=20261207"></script>
+    <script src="js/admin-user.js?v=20261207"></script>
+</body>
+</html>
