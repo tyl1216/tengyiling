@@ -46,6 +46,15 @@ npm start        # 启动 Express + SQLite 服务
 npm run reset    # 清空 SQLite 并按 data/*.json 重新导入种子数据
 ```
 
+### 方式三：接口自动化测试
+
+```bash
+npm run test:api              # 26 项接口测试（含登录、增删改查、异常与鉴权拦截）
+npm run test:api -- --reset   # 额外验证「恢复默认数据」接口（会重置数据库）
+```
+
+测试脚本为 `server/api-test.js`，会临时新增数据并在结束时自动清理，不影响原有数据。
+
 ---
 
 ## 三、演示账号
