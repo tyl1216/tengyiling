@@ -1,0 +1,20 @@
+# ======================================================
+# Render 免费实例保活
+# 作者：滕依灵  学号：24001010330
+# 作用：免费实例 15 分钟无请求会休眠，休眠后首次打开要等 30~60 秒。
+#      本工作流每 10 分钟请求一次 /api/health，让线上页面保持秒开。
+# 说明：仓库为公开仓库，Actions 不计费；不需要保活可直接删除本文件。
+# ======================================================
+name: keep-alive
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 请求 Render 健康检查接口
+        run: curl -fsS --max-time 60 --retry 2 https://tyl-youku.onrender.com/api/health || true

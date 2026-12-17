@@ -9,15 +9,18 @@ var API = (function () {
     "use strict";
 
     var BASE = "api";
-    /* 线上静态预览（GitHub Pages）没有 Node 后端，接口改走本机后端暴露的 HTTPS 隧道地址；
-       隧道重启后地址会变化，只需改动下面这一行，无需改其它代码 */
-    var REMOTE_BASE = "https://a9c30cc76893a7.app.lhr.life/api";
+    /* 线上静态预览（GitHub Pages）没有 Node 后端，接口改走 Render 云端后端；
+       服务改名后只需改下面这一行，无需动其它代码 */
+    var REMOTE_BASE = "https://tyl-youku.onrender.com/api";
     var TOKEN_KEY = "tyl_token";
     var USER_KEY = "tyl_user";
 
-    /* 本地同源（localhost / 127.0.0.1 / 局域网 IP）用相对路径，github.io 用隧道地址 */
+    /* 本地同源（localhost / 127.0.0.1 / 局域网 IP）用相对路径，其余线上域名用云端接口 */
     function apiBase() {
-        return location.hostname.indexOf("github.io") >= 0 ? REMOTE_BASE : BASE;
+        var host = location.hostname;
+        var isLocal = !host || host === "localhost" || host === "127.0.0.1" || host === "[::1]" ||
+            /^192\.168\./.test(host) || /^10\./.test(host) || /^172\.(1[6-9]|2\d|3[01])\./.test(host);
+        return isLocal ? BASE : REMOTE_BASE;
     }
 
     /* ---------- 实时推送（SSE）状态 ---------- */
@@ -77,6 +80,12 @@ var API = (function () {
         return arr.length ? "?" + arr.join("&") : "";
     }
 
+    /* ---------- 云端免费实例休眠唤醒：只对 GET 自动重试，避免写操作重复提交 ---------- */
+    var WAKE_TRIES = 3;
+    var WAKE_WAIT = 12000;
+    var wakeLeft = WAKE_TRIES;
+    var wakeTipShown = false;
+
     /* ---------- 统一请求：返回 { code, message, data } ---------- */
     function request(method, path, query, body) {
         var opts = {
@@ -91,6 +100,8 @@ var API = (function () {
         }
 
         return fetch(apiBase() + path + qs(query), opts).then(function (res) {
+            wakeLeft = WAKE_TRIES;
+            wakeTipShown = false;
             return res.json().catch(function () {
                 throw new Error("服务响应异常：" + res.status);
             }).then(function (json) {
@@ -101,8 +112,19 @@ var API = (function () {
             if (err && err.code === 401) throw err;
             if (location.protocol === "file:") {
                 toast("请用本地服务打开：npm start 后访问 http://localhost:8330/");
+            } else if (err instanceof TypeError && method === "GET" && wakeLeft > 0) {
+                wakeLeft -= 1;
+                if (!wakeTipShown) {
+                    wakeTipShown = true;
+                    toast("云端服务唤醒中，约 40 秒，稍后自动重试…");
+                }
+                return new Promise(function (resolve) {
+                    setTimeout(resolve, WAKE_WAIT);
+                }).then(function () {
+                    return request(method, path, query, body);
+                });
             } else if (err instanceof TypeError) {
-                toast("无法连接后端服务，请先执行 npm start");
+                toast("云端服务暂时不可用，请稍后刷新页面");
             }
             throw err;
         });

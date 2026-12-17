@@ -1,0 +1,35 @@
+# ======================================================
+# Render 云端部署配置（Blueprint）
+# 作者：滕依灵  学号：24001010330
+# 作用：把 backend/（Node.js + Express）部署为免费 Web 服务，
+#      前端仍由 GitHub Pages 托管，接口地址指向本服务。
+# 用法：Render 控制台 → New → Blueprint → 选择本仓库，
+#      按提示填入 DB_* 环境变量（TiDB Cloud 连接信息）即可。
+# ======================================================
+services:
+  - type: web
+    name: tyl-youku
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20.11.1
+      # 以下四项在 Render 控制台手动填写（TiDB Cloud 连接信息），不要写进仓库
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        value: tyl_youku
+      # 云端 MySQL（TiDB Cloud Serverless）必须开启 TLS
+      - key: DB_SSL
+        value: "true"

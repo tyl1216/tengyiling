@@ -22,6 +22,11 @@ router.use("/system", require("./systemRoutes"));
 router.use("/events", require("./eventRoutes"));
 router.use("/upload", require("./uploadRoutes"));
 
+/* 健康检查：云平台探活与定时保活使用，故意不查库，避免占用连接 */
+router.get("/health", function (req, res) {
+    res.json({ code: 0, message: "ok", data: { ok: true, time: new Date().toISOString() } });
+});
+
 /* 未匹配到的 /api/* 统一 404 */
 router.use(notFound);
 

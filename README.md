@@ -64,6 +64,34 @@ npm run test:api -- --reset   # 额外验证「恢复默认数据」接口（会
 
 测试脚本为 `backend/scripts/api-test.js`，会临时新增数据并在结束时自动清理，不影响原有数据。
 
+### 方式四：线上部署（免本地运行，推上 GitHub 即可查看）
+
+线上架构：**GitHub Pages 托管前端 → Render 免费实例跑 Express 后端 → TiDB Cloud Serverless 提供云端 MySQL**。
+
+| 部分 | 平台 | 说明 |
+| --- | --- | --- |
+| 前端 | GitHub Pages | 仓库根目录静态托管，地址 `https://tyl1216.github.io/tengyiling/` |
+| 后端 | Render（免费 Web Service） | 由根目录 `render.yaml` 一键创建，地址 `https://tyl-youku.onrender.com` |
+| 数据库 | TiDB Cloud Serverless（免费） | MySQL 兼容，端口 `4000`，必须 `DB_SSL=true` |
+
+部署步骤：
+
+1. **建库**：TiDB Cloud 创建 Serverless 集群 → `Connect` 取 `Host / Port / User / Password`；
+   把六项写进 `backend/.env` 后执行 `npm run init-db`，把表和数据灌到云端（`DB_SSL=true`）。
+2. **建后端**：Render 控制台 → `New` → `Blueprint` → 选本仓库，自动读取 `render.yaml`；
+   在弹出的环境变量里填入上一步的 `DB_HOST / DB_PORT / DB_USER / DB_PASSWORD`，
+   部署完成后访问 `https://tyl-youku.onrender.com/api/health` 返回 `code: 0` 即正常。
+3. **连前端**：服务名若不是 `tyl-youku`，改 `frontend/js/api.js` 里的 `REMOTE_BASE` 一行后提交推送。
+4. **开 Pages**：仓库 `Settings` → `Pages` → Source 选 `Deploy from a branch` → `main` / `root`。
+
+说明：
+
+- 本地（`localhost` / `127.0.0.1` / 局域网 IP）仍走同源相对路径 `api`，线上域名自动走 `REMOTE_BASE`。
+- Render 免费实例 15 分钟无请求会休眠，唤醒约 30~60 秒；前端已做「唤醒中，稍后自动重试」提示，
+  `.github/workflows/keep-alive.yml` 每 10 分钟请求 `/api/health` 保活（不需要可删除该文件）。
+- Render 免费实例磁盘为临时盘，**后台上传的图片重启后会丢失**；演示封面、轮播请优先使用仓库内 `frontend/images/` 的图片。
+- 云端环境变量只填在 Render 控制台，`backend/.env` 仍只在本机使用，均不入库。
+
 ### 数据库凭据
 
 数据库账号密码只写在 `backend/.env`（`DB_HOST` / `DB_PORT` / `DB_USER` / `DB_PASSWORD` / `DB_NAME` / `DB_SSL`），
