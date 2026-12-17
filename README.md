@@ -66,8 +66,9 @@ npm run test:api -- --reset   # 额外验证「恢复默认数据」接口（会
 
 ### 数据库凭据
 
-数据库账号密码只写在 `backend/.env`（`DB_HOST` / `DB_PORT` / `DB_USER` / `DB_PASSWORD` / `DB_NAME`），
+数据库账号密码只写在 `backend/.env`（`DB_HOST` / `DB_PORT` / `DB_USER` / `DB_PASSWORD` / `DB_NAME` / `DB_SSL`），
 该文件已加入 `.gitignore`，不会提交；换电脑运行时把 `backend/.env.example` 复制为 `.env` 并填写即可。
+连接云端 MySQL（如 TiDB Cloud Serverless）时把 `DB_SSL` 设为 `true`。
 
 ---
 

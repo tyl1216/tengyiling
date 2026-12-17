@@ -13,12 +13,18 @@ const mysql = require("mysql2/promise");
 
 require("dotenv").config({ path: path.join(__dirname, "..", ".env") });
 
+/* 云端 MySQL（如 TiDB Cloud Serverless）强制 TLS，置 DB_SSL=true 开启加密连接 */
+const SSL_OPTION = String(process.env.DB_SSL || "").toLowerCase() === "true"
+    ? { minVersion: "TLSv1.2" }
+    : undefined;
+
 const pool = mysql.createPool({
     host: process.env.DB_HOST || "127.0.0.1",
     port: Number(process.env.DB_PORT) || 3306,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
+    ssl: SSL_OPTION,
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0,
@@ -35,6 +41,7 @@ function connectionOptions(database) {
         port: Number(process.env.DB_PORT) || 3306,
         user: process.env.DB_USER,
         password: process.env.DB_PASSWORD,
+        ssl: SSL_OPTION,
         charset: "utf8mb4",
         multipleStatements: true,
         allowPublicKeyRetrieval: true

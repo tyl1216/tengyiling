@@ -72,9 +72,11 @@ npm config set registry https://registry.npmmirror.com
 
 ### 1.5 数据库
 
-- 数据库使用 **MySQL**（本机 3306），字符集 `utf8mb4`，排序规则 `utf8mb4_general_ci`。
+- 数据库使用 **MySQL**（本机 3306，云端可用 TiDB Cloud Serverless 等 MySQL 兼容服务），
+  字符集 `utf8mb4`，排序规则 `utf8mb4_general_ci`。
 - 数据库凭据写入 `backend/.env`，变量名固定为：
-  `DB_HOST`、`DB_USER`、`DB_PASSWORD`、`DB_NAME`、`DB_PORT`。
+  `DB_HOST`、`DB_USER`、`DB_PASSWORD`、`DB_NAME`、`DB_PORT`、`DB_SSL`。
+  `DB_SSL=true` 时使用 TLS 加密连接（云端 MySQL 必需）。
 - 凭据**不得**出现在任何代码、文档、规则文件中；`.env` 必须加入 `.gitignore`。
 - 后端根据自身业务需要自行建表 / 改表；**每张表建立后必须插入至少 8 条有真实业务意义的测试数据**，
   禁止插入 `test1/test2`、`aaa` 之类的占位数据。
@@ -231,6 +233,7 @@ DB_PORT=3306
 DB_USER=数据库用户名
 DB_PASSWORD=数据库密码
 DB_NAME=数据库名
+DB_SSL=false
 PORT=8330
 ```
 
