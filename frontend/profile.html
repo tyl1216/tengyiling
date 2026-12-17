@@ -1,0 +1,161 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>个人中心 · 优酷 | 24001010330 滕依灵</title>
+    <link rel="stylesheet" href="css/tyl.css?v=20261210">
+    <link rel="stylesheet" href="fonts/iconfont.css">
+</head>
+<body>
+    <div class="tyl_app">
+        <!-- 顶部工具条 -->
+        <header class="tyl_mine_bar">
+            <div class="tyl_mine_icon_btn" data-demo aria-label="菜单">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h11M4 17h16"/></svg>
+            </div>
+            <div class="tyl_mine_bar_side">
+                <div class="tyl_mine_icon_btn" data-demo aria-label="消息">
+                    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                    <span class="tyl_mine_dot"></span>
+                </div>
+                <div class="tyl_mine_icon_btn" data-demo aria-label="通知">
+                    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 16v-5a6 6 0 10-12 0v5l-1.5 2h15L18 16z"/><path d="M10 21h4"/></svg>
+                    <span class="tyl_mine_num">1</span>
+                </div>
+                <div class="tyl_mine_icon_btn" data-demo aria-label="投屏">
+                    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4M7 12a4 4 0 014-4"/></svg>
+                </div>
+            </div>
+        </header>
+
+        <main class="tyl_main">
+            <!-- 用户信息卡 -->
+            <section class="tyl_mine_user">
+                <div class="tyl_mine_user_top tyl_profile_card">
+                    <div class="tyl_mine_avatar">
+                        <img class="tyl_profile_avatar" src="images/cover.jpg" alt="头像">
+                    </div>
+                    <div class="tyl_mine_info">
+                        <div class="tyl_mine_name tyl_profile_name">未登录</div>
+                        <div class="tyl_mine_coin">
+                            <span class="tyl_mine_coin_icon">￥</span>
+                            <span class="tyl_profile_id">酷金币：签到礼</span>
+                        </div>
+                    </div>
+                    <span class="tyl_mine_watermark">VV</span>
+                    <svg class="tyl_mine_chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+                </div>
+                <div class="tyl_mine_vip">
+                    <div class="tyl_mine_vip_txt">
+                        <div class="tyl_mine_vip_line">
+                            <span>VIP会员</span>
+                            <span class="tyl_mine_vip_due">未开通</span>
+                        </div>
+                        <p class="tyl_mine_vip_sub">续费特惠，首3月10元/月</p>
+                    </div>
+                    <a class="tyl_mine_renew" href="vip.html">立即续费</a>
+                </div>
+            </section>
+
+            <!-- 四个快捷入口 -->
+            <section class="tyl_mine_quick">
+                <a class="tyl_mine_quick_item" href="history.html">
+                    <div class="tyl_mine_quick_wrap">
+                        <svg class="tyl_mine_quick_icon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zm.9 4v5.3l4.2 2.5-.9 1.5-4.8-2.9V7h1.5z"/></svg>
+                        <span class="tyl_mine_quick_num tyl_hidden" data-count="history"></span>
+                    </div>
+                    <span class="tyl_mine_quick_txt">历史记录</span>
+                </a>
+                <a class="tyl_mine_quick_item" href="download.html">
+                    <div class="tyl_mine_quick_wrap">
+                        <span class="iconfont icon-a-232_cunchu tyl_icon_font" aria-hidden="true"></span>
+                        <span class="tyl_mine_quick_num tyl_hidden" data-count="download"></span>
+                    </div>
+                    <span class="tyl_mine_quick_txt">我的下载</span>
+                </a>
+                <a class="tyl_mine_quick_item" href="follow.html?tab=follow" data-auth>
+                    <div class="tyl_mine_quick_wrap">
+                        <svg class="tyl_mine_quick_icon" viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 012 2v16l-7-4-7 4V5a2 2 0 012-2zm2 3v2h6V6H9zm0 4v2h6v-2H9z"/></svg>
+                        <span class="tyl_mine_quick_num tyl_hidden" data-count="reserve"></span>
+                    </div>
+                    <span class="tyl_mine_quick_txt">在追预约</span>
+                </a>
+                <a class="tyl_mine_quick_item" href="follow.html?tab=favorite" data-auth>
+                    <div class="tyl_mine_quick_wrap">
+                        <span class="iconfont icon-a-xingxing2 tyl_icon_font" aria-hidden="true"></span>
+                        <span class="tyl_mine_quick_num tyl_hidden" data-count="fav"></span>
+                    </div>
+                    <span class="tyl_mine_quick_txt">我的收藏</span>
+                </a>
+            </section>
+
+            <!-- 追剧记录横滑 -->
+            <section class="tyl_mine_strip tyl_follow_strip"></section>
+
+            <!-- 双12促销条 -->
+            <section class="tyl_mine_sale">
+                <p class="tyl_mine_sale_txt"><span class="tyl_mine_sale_hot">双12大促</span>年卡5折起，超值加购得好礼！</p>
+                <button class="tyl_mine_sale_btn" data-demo type="button">立即抢</button>
+            </section>
+
+            <!-- 活动宣传图 -->
+            <section class="tyl_mine_advert" data-demo>
+                <span class="tyl_mine_advert_pill">人间宝酷</span>
+                <strong class="tyl_mine_advert_title">双雄追凶火力全开</strong>
+                <span class="tyl_mine_advert_sub">爆款好剧 限时免费看</span>
+                <span class="tyl_mine_advert_go">GO</span>
+            </section>
+
+            <!-- 会员权益 -->
+            <section class="tyl_mine_rights">
+                <div class="tyl_mine_tabs">
+                    <div class="tyl_mine_tab tyl_mine_tab_on">会员权益<span class="tyl_mine_tab_arrow">›</span></div>
+                    <div class="tyl_mine_tab" data-demo>兴趣活动<span class="tyl_mine_tab_arrow">›</span></div>
+                    <div class="tyl_mine_tab" data-demo>福利中心<span class="tyl_mine_tab_arrow">›</span></div>
+                </div>
+                <div class="tyl_mine_grid">
+                    <div class="tyl_mine_grid_item tyl_mine_grid_hot" data-demo>5折秒杀</div>
+                    <div class="tyl_mine_grid_item" data-demo>文娱公益</div>
+                    <div class="tyl_mine_grid_item" data-demo>优酷购</div>
+                    <div class="tyl_mine_grid_item" data-demo>联合会员</div>
+                    <div class="tyl_mine_grid_item" data-demo>即点即玩</div>
+                    <div class="tyl_mine_grid_item" data-demo>卡友专享</div>
+                    <div class="tyl_mine_grid_item" data-demo>福利社</div>
+                    <div class="tyl_mine_grid_item" data-demo>优酷小卡</div>
+                    <div class="tyl_mine_grid_item" data-demo>免流量</div>
+                </div>
+            </section>
+
+            <button class="tyl_btn tyl_btn_ghost tyl_btn_block tyl_logout">退出登录</button>
+        </main>
+    </div>
+
+    <nav class="tyl_bottom_nav">
+        <a href="index.html" class="tyl_nav_item" data-nav="home">
+            <svg class="tyl_nav_icon" viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6h-4v6H6v-9H3l9-8z"/></svg>
+            <span class="tyl_nav_txt">首页</span>
+        </a>
+        <a href="list.html?type=短剧" class="tyl_nav_item" data-nav="short">
+            <svg class="tyl_nav_icon" viewBox="0 0 24 24"><path d="M4 6h10a1.5 1.5 0 011.5 1.5v9A1.5 1.5 0 0114 18H4a1.5 1.5 0 01-1.5-1.5v-9A1.5 1.5 0 014 6zm12.5 4.2l3.8-2.7a.6.6 0 01.9.5v8a.6.6 0 01-.9.5l-3.8-2.7v-3.6zM9.2 9.3l3.4 2.7-3.4 2.7V9.3z"/></svg>
+            <span class="tyl_nav_txt">短剧</span>
+        </a>
+        <a href="profile.html" class="tyl_nav_item" data-nav="vip">
+            <svg class="tyl_nav_icon" viewBox="0 0 24 24"><path d="M12 2l8 6-8 14L4 8l8-6zm0 3.4L7.4 9.6 12 16.4l4.6-6.8L12 5.6z"/></svg>
+            <span class="tyl_nav_txt">会员</span>
+        </a>
+        <a href="list.html?sort=heat" class="tyl_nav_item" data-nav="shop">
+            <svg class="tyl_nav_icon" viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 011 1v14a1 1 0 01-1 1H4a1 1 0 01-1-1V5a1 1 0 011-1zm2 2v2h2V6H6zm8 0v2h2V6h-2zM6 16v2h2v-2H6zm8 0v2h2v-2h-2zM10 9l5 3-5 3V9z"/></svg>
+            <span class="tyl_nav_txt">淘好片</span>
+        </a>
+        <a href="profile.html" class="tyl_nav_item" data-nav="mine">
+            <svg class="tyl_nav_icon" viewBox="0 0 24 24"><path d="M12 11a4 4 0 100-8 4 4 0 000 8zm-7 10a7 7 0 0114 0H5z"/></svg>
+            <span class="tyl_nav_txt">我的</span>
+        </a>
+    </nav>
+
+    <script src="js/api.js?v=20261210"></script>
+    <script src="js/common.js?v=20261210"></script>
+    <script src="js/profile.js?v=20261210"></script>
+</body>
+</html>

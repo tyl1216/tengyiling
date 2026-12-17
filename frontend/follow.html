@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>在追预约 · 优酷 | 24001010330 滕依灵</title>
+    <link rel="stylesheet" href="css/tyl.css?v=20261210">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23f85959'/%3E%3Ctext x='50' y='68' font-size='58' font-family='sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E%E4%BC%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+    <div class="tyl_app tyl_app_nobar">
+
+        <header class="tyl_pagebar tyl_mark_bar">
+            <a href="profile.html" class="tyl_back" aria-label="返回">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+            </a>
+            <nav class="tyl_mark_tabs">
+                <a class="tyl_mark_tab" href="follow.html?tab=follow" data-tab="follow">在追</a>
+                <a class="tyl_mark_tab" href="follow.html?tab=reserve" data-tab="reserve">预约</a>
+                <a class="tyl_mark_tab" href="follow.html?tab=favorite" data-tab="favorite">收藏</a>
+            </nav>
+        </header>
+
+        <main class="tyl_main tyl_mark_main">
+
+            <!-- 预约二级筛选 -->
+            <div class="tyl_mark_chips tyl_hidden">
+                <button class="tyl_mark_chip tyl_mark_chip_on" data-stage="online">已上线</button>
+                <button class="tyl_mark_chip" data-stage="upcoming">待上线</button>
+            </div>
+
+            <!-- 列表 -->
+            <div class="tyl_mark_list"></div>
+
+            <!-- 未登录引导 -->
+            <div class="tyl_mark_guest tyl_hidden">
+                <svg viewBox="0 0 24 24" width="46" height="46" fill="#3a3a3a"><path d="M12 2a5 5 0 015 5v3h1a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8a2 2 0 012-2h1V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v3h6V7a3 3 0 00-3-3zm0 9a2 2 0 00-1 3.7V19h2v-2.3A2 2 0 0012 13z"/></svg>
+                <p class="tyl_mark_guest_txt">登录后才能查看和管理</p>
+                <a class="tyl_mark_guest_link" href="login.html?redirect=follow.html">登录 / 注册</a>
+            </div>
+
+            <!-- 空状态 -->
+            <div class="tyl_mark_empty tyl_hidden">
+                <div class="tyl_mark_ufo">
+                    <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+                        <ellipse cx="32" cy="38" rx="20" ry="7" fill="#8fa3bd"/>
+                        <path d="M22 36c0-7 4.5-12 10-12s10 5 10 12z" fill="#b7c6da" opacity=".85"/>
+                        <ellipse cx="32" cy="30" rx="4" ry="5" fill="#5c7492"/>
+                    </svg>
+                </div>
+                <p class="tyl_mark_empty_txt"></p>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/api.js?v=20261210"></script>
+    <script src="js/common.js?v=20261210"></script>
+    <script src="js/follow.js?v=20261210"></script>
+</body>
+</html>

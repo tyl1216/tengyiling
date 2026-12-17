@@ -1,8 +1,8 @@
 # 接口文档（24001010330 滕依灵）
 
-> 项目采用**路径 A（Node.js + Express + SQLite）**：后端 `server/app.js` 提供 RESTful 接口，
-> 数据持久化在 SQLite 数据库 `server/tyl.sqlite`；前端通过 `js/api.js` 以 `fetch` 调用，页面不直接读 JSON。
-> 服务地址：`http://localhost:8330`，接口前缀：`/api`。
+> 项目采用 **Node.js + Express + MySQL**，后端按 **RESTful + MVC** 分层：
+> `routes` → `controllers` → `models` → MySQL；前端通过 `frontend/js/api.js` 以 `fetch` 调用，页面不直接读 JSON。
+> 服务地址：`http://localhost:8330`，接口前缀：`/api`，已用 `cors` 开放全部跨域（课程作业配置）。
 
 ---
 
@@ -10,13 +10,15 @@
 
 | 项 | 说明 |
 | --- | --- |
-| 前端接口层 | `js/api.js`（`API.request(method, path, query, body)`） |
-| 后端入口 | `server/app.js`（Express），数据层 `server/db.js`（`node:sqlite`） |
+| 前端接口层 | `frontend/js/api.js`（`API.request(method, path, query, body)`） |
+| 后端入口 | `backend/app.js`（Express，`express.static` 托管 `frontend/`） |
+| 路由 / 控制器 / 模型 | `backend/routes/`、`backend/controllers/`、`backend/models/` |
+| 数据层 | `backend/config/db.js`（mysql2 连接池，凭据取自 `backend/.env`） |
 | 数据格式 | `application/json; charset=utf-8` |
 | 鉴权 | 请求头 `Authorization: Bearer <token>`，token 由 `/api/auth/login` 签发 |
-| 会话存储 | `sessions` 表（token、user_id、expire_at），有效期 7 天 |
+| 会话存储 | MySQL `sessions` 表（token、user_id、expire_at），有效期 7 天 |
 | 时间格式 | `YYYY-MM-DD HH:mm` |
-| 分页参数 | `page`（从 1 开始）、`size`（默认 8） |
+| 分页参数 | `page`（从 1 开始）、`size`（默认 8，最大 100） |
 | 排序参数 | `sort`：`综合` / `最热` / `最新` / `高分` |
 
 ### 统一响应格式
@@ -63,7 +65,7 @@
 
 ---
 
-## 二、接口清单（共 17 个）
+## 二、接口清单（共 25 个）
 
 | 序号 | 方法 | 路径 | 鉴权 | 说明 |
 | --- | --- | --- | --- | --- |
@@ -84,6 +86,14 @@
 | 15 | GET | `/api/auth/me` | 是 | 当前登录用户 |
 | 16 | GET | `/api/stats` | 是 | 仪表盘统计 |
 | 17 | POST | `/api/system/reset` | 是 | 恢复默认数据 |
+| 18 | GET | `/api/history` | 是 | 观看历史列表（按时间倒序） |
+| 19 | DELETE | `/api/history/:id` | 是 | 删除单条观看记录 |
+| 20 | DELETE | `/api/history` | 是 | 清空全部观看历史 |
+| 21 | GET | `/api/marks?type=follow` | 是 | 在追 / 预约 / 收藏列表 |
+| 22 | POST | `/api/marks` | 是 | 加入追剧 / 预约 / 收藏 |
+| 23 | DELETE | `/api/marks/:id` | 是 | 取消追剧 / 预约 / 收藏 |
+| 24 | GET | `/api/events` | 否 | 实时数据变更推送（SSE 长连接） |
+| 25 | POST | `/api/upload` | 是 | 上传本地图片（base64），返回可访问路径 |
 
 ---
 
@@ -238,7 +248,7 @@
 ```
 
 - 密码以 `SHA-256(tyl_salt_ + 密码)` 形式存储于 `users.pwd_hash`，不保存明文
-- 种子账号首次登录时自动把本次密码写入数据库，之后以该密码为准
+- 种子账号密码统一为 `123456`，交由 `backend/scripts/init-db.js` 初始化时写入摘要
 - 成功返回 `{ token, user }`，前端写入 `tyl_token`、`tyl_user`
 
 **POST `/api/auth/register`**
@@ -264,7 +274,7 @@
 {
   "dramaCount": 23,
   "userCount": 10,
-  "bannerCount": 4,
+  "bannerCount": 8,
   "playTotal": 18750,
   "todayNew": 0,
   "typeDist": [{ "name": "电视剧", "value": 13 }],
@@ -281,9 +291,145 @@
 ### 17. 恢复默认数据（需登录）
 
 `POST /api/system/reset`：清空 `dramas`、`users`、`banners`、`search_keywords`、`sessions`，
-按 `data/*.json` 重新导入种子数据，并为当前登录用户重新签发 token。
+按 `backend/data/*.json` 重新导入种子数据（每张表 ≥ 8 条），并为当前登录用户重新签发 token。
 
 **前端调用**：`API.resetData()`（后台三个列表页的“恢复默认数据”按钮）
+
+---
+
+### 24. 实时数据变更推送（SSE）
+
+**GET `/api/events`**：建立 `text/event-stream` 长连接，服务端在任一写接口成功（响应体 `code = 0`）后，
+向所有已连接页面广播一条 `change` 事件，前端据此自动重新拉取数据，做到后台改数据、前台立即同步。
+
+- 广播由中间件 `backend/middlewares/live.js` 统一拦截 `POST / PUT / DELETE` 完成，控制器无需改动；
+- 事件帧格式：
+
+```
+event: change
+data: {"type":"dramas","action":"POST","path":"/api/dramas","time":"2026-12-14T06:30:00.000Z"}
+```
+
+- `type` 取值：`dramas`、`banners`、`users`、`history`、`marks`、`all`（恢复默认数据）；
+- 连接建立后先收到 `event: ready`，服务端每 25 秒发送一次注释心跳保持连接；
+- 前端调用方式（`js/api.js`）：
+
+```js
+API.watchChanges(["dramas", "banners"], function (info) {
+    // info.type 为变更模块，此处重新加载页面数据
+});
+```
+
+已接入自动刷新的页面：首页、列表页、详情页、搜索结果页、我的下载、个人中心追剧条、
+后台仪表盘、剧集管理、用户管理、轮播管理。
+
+---
+
+### 25. 上传本地图片（需登录）
+
+**POST `/api/upload`**：接收前端从本地选择的图片，保存到 `frontend/images/uploads/`，返回可直接写入
+剧集封面或轮播图片字段的相对路径。为保证课程项目不引入额外依赖，采用 base64 方式传输（未使用 multer）。
+
+请求体：
+
+```json
+{ "name": "封面.jpg", "data": "data:image/jpeg;base64,/9j/4AAQ..." }
+```
+
+成功响应：
+
+```json
+{
+  "code": 0,
+  "message": "上传成功",
+  "data": {
+    "path": "images/uploads/1797228098670-71631b.png",
+    "url": "/images/uploads/1797228098670-71631b.png",
+    "size": 70213
+  }
+}
+```
+
+- 支持 jpg / png / webp / gif，单张不超过 6MB；前端会先用 Canvas 等比压缩（最大宽 1080px，质量 0.85）；
+- 文件名采用「时间戳-随机串.扩展名」，避免重名覆盖；
+- 非法格式返回 `{ "code": 1002, "message": "请选择 jpg、png、webp 或 gif 图片" }`，未登录返回 HTTP 401；
+- 前端调用：`API.uploadImage(file)`，已接入后台「新增 / 编辑剧集 → 封面路径」与「轮播管理 → 图片路径」。
+
+
+---
+
+### 18~20. 观看历史（需登录）
+
+| 接口 | 说明 |
+| --- | --- |
+| GET `/api/history` | 返回当前登录用户的观看记录，按 `watch_at` 倒序，关联剧集封面、标题与集数文案 |
+| DELETE `/api/history/:id` | 删除单条记录（仅限本人），不存在返回 `code=404` |
+| DELETE `/api/history` | 清空本人全部记录，返回 `{ removed }` |
+
+**响应 data**
+
+```json
+{
+  "total": 12,
+  "list": [
+    {
+      "id": 1,
+      "dramaId": 6,
+      "title": "入青云",
+      "cover": "images/c6.jpg",
+      "episodes": "36集全",
+      "vip": false,
+      "exclusive": true,
+      "episode": "第01集",
+      "device": "手机",
+      "progress": 3,
+      "watchAt": "2026-12-10 10:12"
+    }
+  ]
+}
+```
+
+- 前端调用：`API.listHistory()`、`API.deleteHistory(id)`、`API.clearHistory()`
+- 页面 `frontend/history.html` 按「今天 / 七天内 / 更早」分组渲染，支持编辑多选删除与清空历史
+
+---
+
+### 21~23. 在追 / 预约 / 收藏（需登录）
+
+| 接口 | 说明 |
+| --- | --- |
+| GET `/api/marks?type=follow` | `type` 取 `follow`（在追）/ `reserve`（预约）/ `favorite`（收藏），缺省返回全部；同时返回三类数量 `counts` |
+| POST `/api/marks` | body `{ dramaId, type }`，重复加入不报错，返回该条标记 |
+| DELETE `/api/marks/:id` | 按标记主键取消，不存在返回 `code=404` |
+
+**响应 data**
+
+```json
+{
+  "total": 4,
+  "counts": { "follow": 4, "reserve": 3, "favorite": 4 },
+  "list": [
+    {
+      "id": 1,
+      "type": "follow",
+      "dramaId": 7,
+      "title": "长征",
+      "cover": "images/c7.jpg",
+      "status": "更新中",
+      "episodes": "更新至10-18期",
+      "score": 8.2,
+      "vip": false,
+      "exclusive": false,
+      "createdAt": "2026-12-10 09:20"
+    }
+  ]
+}
+```
+
+- 前端调用：`API.listMarks(type)`、`API.addMark(dramaId, type)`、`API.removeMark(id)`
+- 页面 `frontend/follow.html?tab=follow|reserve|favorite` 用顶部标签切换三类内容，
+  预约页按剧集 `status`（`待播` → 待上线，其余 → 已上线）做二级筛选
+- 未登录访问列表返回 `401`，页面只展示「登录后才能查看和管理」引导
 
 ---
 
@@ -301,7 +447,7 @@
 
 | 项 | 说明 |
 | --- | --- |
-| 配置文件 | `js/llm-config.js`（`enabled`、`endpoint`、`model`、`apiKey`） |
+| 配置文件 | `frontend/js/llm-config.js`（`enabled`、`endpoint`、`model`、`apiKey`） |
 | 请求方式 | `POST`，`Authorization: Bearer <apiKey>` |
 | 请求体 | OpenAI 兼容 `messages` 数组（system + user） |
 | 超时 | 20 秒（AbortController） |
@@ -312,11 +458,15 @@
 ## 六、本地启动与调试
 
 ```bash
-npm install     # 安装依赖（express / echarts / swiper / animate.css）
-npm start       # 启动服务，默认 http://localhost:8330
-npm run reset   # 重置 SQLite 数据
+cd backend
+npm config set registry https://registry.npmmirror.com   # 切换国内镜像
+npm i                                                    # 安装依赖（express / cors / mysql2 / dotenv）
+npm run init-db                                          # 建库建表 + 导入测试数据
+npm start                                                # 启动服务，http://localhost:8330
+npm run test:api                                         # 接口自动化测试（26 项）
 ```
 
-- 数据库文件：`server/tyl.sqlite`（首次启动自动创建并导入种子数据）
+- 数据库：MySQL 8（库名 `tyl_youku`，共 5 张表），连接凭据只写在 `backend/.env`
+- 建表语句：`backend/sql/schema.sql`；初始化脚本：`backend/scripts/init-db.js`
 - 接口自测示例：`GET http://localhost:8330/api/dramas?page=1&size=3`
-- 数据库可视化：可用 DB Browser for SQLite 打开 `server/tyl.sqlite`
+- 数据库可视化：用 Navicat / MySQL Workbench 连接 `127.0.0.1:3306` 查看 `tyl_youku` 库

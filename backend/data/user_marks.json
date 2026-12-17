@@ -1,0 +1,19 @@
+{
+  "total": 14,
+  "list": [
+    { "userIndex": 0, "dramaId": 7, "type": "follow", "daysAgo": 0, "time": "09:20" },
+    { "userIndex": 0, "dramaId": 9, "type": "follow", "daysAgo": 2, "time": "21:10" },
+    { "userIndex": 0, "dramaId": 13, "type": "follow", "daysAgo": 4, "time": "20:05" },
+    { "userIndex": 0, "dramaId": 20, "type": "follow", "daysAgo": 9, "time": "19:40" },
+    { "userIndex": 0, "dramaId": 16, "type": "reserve", "daysAgo": 1, "time": "10:30" },
+    { "userIndex": 0, "dramaId": 3, "type": "reserve", "daysAgo": 3, "time": "18:15" },
+    { "userIndex": 0, "dramaId": 17, "type": "reserve", "daysAgo": 6, "time": "22:00" },
+    { "userIndex": 0, "dramaId": 1, "type": "favorite", "daysAgo": 0, "time": "08:50" },
+    { "userIndex": 0, "dramaId": 10, "type": "favorite", "daysAgo": 3, "time": "20:25" },
+    { "userIndex": 0, "dramaId": 14, "type": "favorite", "daysAgo": 7, "time": "21:45" },
+    { "userIndex": 0, "dramaId": 21, "type": "favorite", "daysAgo": 12, "time": "19:05" },
+    { "userIndex": 1, "dramaId": 6, "type": "follow", "daysAgo": 1, "time": "20:40" },
+    { "userIndex": 1, "dramaId": 12, "type": "follow", "daysAgo": 5, "time": "18:35" },
+    { "userIndex": 1, "dramaId": 2, "type": "favorite", "daysAgo": 2, "time": "21:55" }
+  ]
+}

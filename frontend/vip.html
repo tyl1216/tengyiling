@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>购买会员 · 优酷 | 24001010330 滕依灵</title>
+    <link rel="stylesheet" href="css/tyl.css?v=20261210">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23f85959'/%3E%3Ctext x='50' y='68' font-size='58' font-family='sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E%E4%BC%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+    <div class="tyl_app tyl_app_nobar">
+
+        <header class="tyl_pagebar">
+            <a href="profile.html" class="tyl_back" aria-label="返回">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+            </a>
+            <h1 class="tyl_pagebar_title">购买会员</h1>
+            <span class="tyl_vip_bar_holder"></span>
+        </header>
+
+        <main class="tyl_main tyl_vip_main">
+
+            <!-- 用户信息 -->
+            <section class="tyl_vip_user">
+                <img class="tyl_vip_ava" src="images/cover.jpg" alt="用户头像">
+                <div class="tyl_vip_user_txt">
+                    <p class="tyl_vip_user_name">未登录用户</p>
+                    <p class="tyl_vip_user_sub">登录后可开通会员</p>
+                </div>
+            </section>
+
+            <!-- 会员类型 -->
+            <div class="tyl_vip_kinds">
+                <button class="tyl_vip_kind" data-kind="vip" type="button">
+                    <span class="tyl_vip_kind_name">VIP会员</span>
+                    <span class="tyl_vip_kind_desc">手机/平板/电脑</span>
+                </button>
+                <button class="tyl_vip_kind tyl_vip_kind_on" data-kind="svip" type="button">
+                    <span class="tyl_vip_kind_name">SVIP会员</span>
+                    <span class="tyl_vip_kind_desc">电视/多端共享/提前看</span>
+                </button>
+            </div>
+
+            <!-- 套餐 -->
+            <div class="tyl_vip_plans"></div>
+            <p class="tyl_vip_tip">
+                <span class="tyl_vip_tip_txt">首3月10元/月，到期后35元/月续费，可随时取消。</span>
+                <span class="tyl_vip_tip_info" data-demo>ⓘ</span>
+            </p>
+
+            <!-- 支付方式 -->
+            <div class="tyl_vip_pays">
+                <div class="tyl_vip_pay tyl_vip_pay_on" data-pay="alipay">
+                    <span class="tyl_vip_pay_logo tyl_vip_pay_zfb">支</span>
+                    <div class="tyl_vip_pay_txt">
+                        <p class="tyl_vip_pay_title">支付宝<span class="tyl_vip_pay_tag">专享立减2元</span></p>
+                        <p class="tyl_vip_pay_desc">开通连续包后在会员到期前优酷将自动发起续费，可随时在支付宝解约。</p>
+                    </div>
+                    <span class="tyl_vip_pay_radio"></span>
+                </div>
+                <div class="tyl_vip_pay" data-pay="wechat">
+                    <span class="tyl_vip_pay_logo tyl_vip_pay_wx">微</span>
+                    <div class="tyl_vip_pay_txt">
+                        <p class="tyl_vip_pay_title">微信支付</p>
+                        <p class="tyl_vip_pay_desc">开通连续包后可随时在微信「自动扣费」中关闭。</p>
+                    </div>
+                    <span class="tyl_vip_pay_radio"></span>
+                </div>
+            </div>
+
+            <!-- 权益对比表 -->
+            <h2 class="tyl_vip_h2" data-rights-title>SVIP会员权益</h2>
+            <div class="tyl_vip_table"></div>
+
+            <p class="tyl_vip_note">
+                温馨提示：以上权益为课程设计演示数据，购买流程仅作界面展示，不会产生真实扣款。
+            </p>
+        </main>
+    </div>
+
+    <!-- 底部支付条 -->
+    <div class="tyl_vip_bar">
+        <div class="tyl_vip_bar_row">
+            <button class="tyl_vip_pay_btn" type="button">确认协议并支付 ¥8</button>
+            <span class="tyl_vip_saved">已减¥27</span>
+        </div>
+        <p class="tyl_vip_detail" data-demo>优惠明细 ⓘ</p>
+        <p class="tyl_vip_agreement"><span class="tyl_vip_dot"></span>开通前请阅读
+            <a href="about.html">《优酷系列会员服务协议》</a>
+            <a href="about.html">《付款授权服务协议》</a>
+        </p>
+    </div>
+
+    <script src="js/api.js?v=20261210"></script>
+    <script src="js/common.js?v=20261210"></script>
+    <script src="js/vip.js?v=20261210"></script>
+</body>
+</html>

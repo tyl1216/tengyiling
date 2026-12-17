@@ -1,12 +1,12 @@
 # 依赖
 node_modules/
 
-# SQLite 运行库（首次启动自动生成，种子数据见 data/*.json）
-server/tyl.sqlite
-server/tyl.sqlite-*
+# 数据库凭据（真实账号密码只写在 backend/.env，禁止提交）
+backend/.env
 
 # 临时文件
 *.log
 .uploads/
 .vscode/
 .trae-html-share-packages/
+.screenshots/

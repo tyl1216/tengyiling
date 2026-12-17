@@ -1,0 +1,77 @@
+{
+  "total": 8,
+  "list": [
+    {
+      "id": 1,
+      "title": "嫁金钗 · 独播抢先看",
+      "image": "images/hero.jpg",
+      "link": "detail.html?id=1",
+      "sort": 1,
+      "status": "上架",
+      "remark": "首页首屏主推"
+    },
+    {
+      "id": 2,
+      "title": "悬案 · 更新至12集",
+      "image": "images/c5.jpg",
+      "link": "detail.html?id=13",
+      "sort": 2,
+      "status": "上架",
+      "remark": "悬疑剧场"
+    },
+    {
+      "id": 3,
+      "title": "给阿嬷的情书 · 票房破20亿",
+      "image": "images/c3.jpg",
+      "link": "detail.html?id=3",
+      "sort": 3,
+      "status": "上架",
+      "remark": "电影频道"
+    },
+    {
+      "id": 4,
+      "title": "灵剑山外传 · 国漫新番",
+      "image": "images/g7.jpg",
+      "link": "detail.html?id=23",
+      "sort": 4,
+      "status": "上架",
+      "remark": "动漫新番推荐"
+    },
+    {
+      "id": 5,
+      "title": "无可替代 · 全20集完结",
+      "image": "images/c2.jpg",
+      "link": "detail.html?id=2",
+      "sort": 5,
+      "status": "上架",
+      "remark": "都市情感专区"
+    },
+    {
+      "id": 6,
+      "title": "暗黑十二职业传奇 · 热度破9000",
+      "image": "images/c1.jpg",
+      "link": "detail.html?id=9",
+      "sort": 6,
+      "status": "上架",
+      "remark": "综艺热播"
+    },
+    {
+      "id": 7,
+      "title": "早春晴朗 · 青春成长季",
+      "image": "images/c4.jpg",
+      "link": "detail.html?id=4",
+      "sort": 7,
+      "status": "上架",
+      "remark": "青春剧场"
+    },
+    {
+      "id": 8,
+      "title": "长风渡口 · 民国短剧新作",
+      "image": "images/g2.jpg",
+      "link": "detail.html?id=21",
+      "sort": 8,
+      "status": "下架",
+      "remark": "待排期上线"
+    }
+  ]
+}
