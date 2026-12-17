@@ -9,8 +9,16 @@ var API = (function () {
     "use strict";
 
     var BASE = "api";
+    /* 线上静态预览（GitHub Pages）没有 Node 后端，接口改走本机后端暴露的 HTTPS 隧道地址；
+       隧道重启后地址会变化，只需改动下面这一行，无需改其它代码 */
+    var REMOTE_BASE = "https://12e3c61eed1354.app.lhr.life/api";
     var TOKEN_KEY = "tyl_token";
     var USER_KEY = "tyl_user";
+
+    /* 本地同源（localhost / 127.0.0.1 / 局域网 IP）用相对路径，github.io 用隧道地址 */
+    function apiBase() {
+        return location.hostname.indexOf("github.io") >= 0 ? REMOTE_BASE : BASE;
+    }
 
     /* ---------- 实时推送（SSE）状态 ---------- */
     var liveSource = null;
@@ -82,7 +90,7 @@ var API = (function () {
             opts.body = JSON.stringify(body);
         }
 
-        return fetch(BASE + path + qs(query), opts).then(function (res) {
+        return fetch(apiBase() + path + qs(query), opts).then(function (res) {
             return res.json().catch(function () {
                 throw new Error("服务响应异常：" + res.status);
             }).then(function (json) {
@@ -251,7 +259,7 @@ var API = (function () {
             liveTypes = types || [];
             liveHandler = handler;
             if (liveSource || !window.EventSource) return;
-            liveSource = new EventSource(BASE + "/events");
+            liveSource = new EventSource(apiBase() + "/events");
             liveSource.addEventListener("change", function (e) {
                 var info = {};
                 try { info = JSON.parse(e.data || "{}"); } catch (err) { info = {}; }
