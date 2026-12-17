@@ -11,7 +11,7 @@ var API = (function () {
     var BASE = "api";
     /* 线上静态预览（GitHub Pages）没有 Node 后端，接口改走本机后端暴露的 HTTPS 隧道地址；
        隧道重启后地址会变化，只需改动下面这一行，无需改其它代码 */
-    var REMOTE_BASE = "https://12e3c61eed1354.app.lhr.life/api";
+    var REMOTE_BASE = "https://a9c30cc76893a7.app.lhr.life/api";
     var TOKEN_KEY = "tyl_token";
     var USER_KEY = "tyl_user";
 
